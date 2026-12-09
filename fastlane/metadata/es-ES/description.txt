@@ -1,0 +1,7 @@
+POSTPOP es un juego corto en vertical. Una grúa balancea un paquete sobre tu torre. Toca la pantalla para soltarlo. Lo que sobresale del borde se cae y el siguiente paquete es más estrecho. Si lo clavas justo encima, es un perfecto: suma más y, en racha, el paquete vuelve a crecer.
+
+Un paquete que no toca la torre cuesta una vida. Si encadenas perfectos, entras en fiebre y los puntos se doblan. La grúa va cada vez más rápido y no tiene techo. Las novedades llegan de una en una: paquetes urgentes que puntúan doble, monedas, viento que empuja el paquete, frágiles que hay que dejar rectos, paquetes pesados que caen rápido y una torre que se balancea.
+
+Entre rondas, un nivel guarda tu XP y un título sale en el menú. Los logros, las misiones diarias y semanales, el reto del día y la racha te dan un motivo para volver. Compite cada semana en las ligas y sube de división. Las monedas compran grúas, cielos y paquetes nuevos, con una oferta del día. Se puede jugar sin conexión.
+
+El juego es gratis, con anuncios opcionales para una vida más o doblar monedas, y compras dentro de la app (monedas, packs y quitar anuncios). Los estilos no cambian las reglas.
