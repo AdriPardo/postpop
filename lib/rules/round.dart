@@ -23,7 +23,8 @@ export 'package:postpop/rules/round_transitions.dart' show RoundStatus;
 /// - Overlapping: it lands, and the part hanging over the edge is cut off.
 ///   The next parcel is as wide as what is left.
 /// - Not overlapping, or trimmed thinner than [RoundConfig.minWidth]: it
-///   falls and costs a life. A fragile parcel that lands too far off breaks
+///   falls and costs a life, and the crane sets a wide pallet on top to
+///   build on again. A fragile parcel that lands too far off breaks
 ///   and costs a life too.
 ///
 /// At zero lives the round stops. Swing speed grows without a ceiling;
@@ -342,7 +343,8 @@ class Round {
     continueUsed = true;
     lives = 1;
     _status = RoundStatus.playing;
-    if (_hanging == null && _falling == null) {
+    _setPallet();
+    if (_falling == null) {
       _hangNext();
     }
     return true;
@@ -362,6 +364,26 @@ class Round {
         config.dropSeconds *
         (parcel.kind == ObjectKind.heavy ? config.heavyDrop : 1);
     _fallLeft = _fallTotal;
+    return true;
+  }
+
+  /// Lets go of the hanging parcel [offset] widths from the center of the
+  /// top of the tower and lands it at once, as [kind] and [color] when
+  /// given. For tests and scripted demos; play uses [drop].
+  bool landAt(double offset, {ObjectKind? kind, ObjectColor? color}) {
+    final Parcel? hanging = _hanging;
+    if (_status != RoundStatus.playing || hanging == null) {
+      return false;
+    }
+    final Parcel parcel = Parcel(
+      id: hanging.id,
+      color: color ?? hanging.color,
+      kind: kind ?? hanging.kind,
+      width: hanging.width,
+      x: topX + offset,
+    );
+    _hanging = null;
+    _land(parcel);
     return true;
   }
 
@@ -502,6 +524,7 @@ class Round {
                 kind: parcel.kind,
               );
       }
+      _pace.notePlacement((right - left) / parcel.width);
       parcel.width = right - left;
       parcel.x = (left + right) / 2;
     }
@@ -525,7 +548,9 @@ class Round {
       _feverUntil = elapsed + config.feverSeconds;
       feversReached += 1;
     }
-    _pace.noteCorrect(perfect: perfect);
+    if (perfect) {
+      _pace.noteCorrect(perfect: true);
+    }
     if (parcel.kind == ObjectKind.coin) {
       coinsCollected += 1;
     }
@@ -577,9 +602,29 @@ class Round {
       lastEvent = RoundEvent.gameOver;
     } else {
       lastEvent = event;
+      _setPallet();
       _hangNext();
     }
     eventSerial += 1;
+  }
+
+  /// After a lost life the crane sets a wide pallet on top, centered where
+  /// the top was, so a thin tower does not spiral into the next miss.
+  void _setPallet() {
+    final double width = max(topWidth, config.startWidth * config.palletShare);
+    _tower.add(
+      Parcel(
+        id: _nextId,
+        color: ObjectColor.yellow,
+        width: width,
+        x: (_tower.isEmpty ? 0.5 : _tower.last.x).clamp(
+          width / 2,
+          1 - width / 2,
+        ),
+        pallet: true,
+      ),
+    );
+    _nextId += 1;
   }
 
   void _hangNext() {

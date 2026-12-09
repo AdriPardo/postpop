@@ -124,6 +124,11 @@ class AdaptivePace {
 
   void noteDodge() => _push(0.9);
 
+  /// A parcel that landed but lost part of itself: [keep] is the share of
+  /// its width that stayed on (0 to 1). A near-perfect drop holds the pace;
+  /// a drop that loses half the parcel pulls it down like half a mistake.
+  void notePlacement(double keep) => _push(0.3 + 0.5 * keep.clamp(0, 1));
+
   void noteMistake() {
     _push(0);
     _breatherLeft = config.breatherSeconds;

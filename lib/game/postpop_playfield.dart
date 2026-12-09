@@ -680,6 +680,45 @@ abstract final class ParcelArt {
     }
   }
 
+  /// A wooden pallet: three slats on two blocks.
+  static void pallet(Canvas canvas, Rect rect) {
+    final double h = rect.height;
+    _fill.color = const Color(0xFF7A5232);
+    for (var i = 0; i < 3; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          rect.left + i * rect.width / 3 + 2,
+          rect.top,
+          rect.width / 3 - 4,
+          h * 0.3,
+        ),
+        _fill,
+      );
+    }
+    _fill.color = const Color(0xFFC08A55);
+    canvas.drawRect(
+      Rect.fromLTWH(rect.left, rect.top + h * 0.3, rect.width, h * 0.3),
+      _fill,
+    );
+    _fill.color = const Color(0xFF8E623D);
+    for (final double fx in <double>[0.08, 0.46, 0.84]) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          rect.left + rect.width * fx,
+          rect.top + h * 0.6,
+          rect.width * 0.1,
+          h * 0.4,
+        ),
+        _fill,
+      );
+    }
+    _fill.color = const Color(0xFFC08A55);
+    canvas.drawRect(
+      Rect.fromLTWH(rect.left, rect.bottom - h * 0.14, rect.width, h * 0.14),
+      _fill,
+    );
+  }
+
   static final Paint _gold = Paint()..color = PlayfieldPalette.gold;
   static final Paint _goldEdge = Paint()
     ..color = const Color(0xFFC98A00)
@@ -863,6 +902,10 @@ class _Tower extends Component with HasGameReference<PostPopPlayfield> {
         l.parcelHeight + bump * 4,
       );
       if (rect.top > l.height) {
+        continue;
+      }
+      if (p.pallet) {
+        ParcelArt.pallet(canvas, rect);
         continue;
       }
       ParcelArt.draw(

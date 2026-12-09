@@ -12,9 +12,14 @@ class Parcel {
     required this.width,
     this.kind = ObjectKind.normal,
     this.x = 0.5,
+    this.pallet = false,
   });
 
   final int id;
+
+  /// A wooden pallet the crane sets down after a lost life, so the player
+  /// rebuilds on a wide base. Not a scored parcel.
+  final bool pallet;
   final ObjectColor color;
   final ObjectKind kind;
   double width;

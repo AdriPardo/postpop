@@ -4,22 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:postpop/progression/player_save.dart';
 import 'package:postpop/progression/skill.dart';
 import 'package:postpop/rules/adaptive_pace.dart';
-import 'package:postpop/rules/belt_object.dart';
 import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/rules/round.dart';
 import 'package:postpop/rules/round_config.dart';
 import 'package:postpop/rules/round_result.dart';
 
-/// A simple player: sorts the lead object once it passes [reactAt] and they
-/// are ready again ([reaction] seconds after their last tap). Each extra color
-/// beyond two and a second belt add [slip] to the chance of a wrong bin.
-/// Bombs are let go.
+/// A simple player: picks an aim [spread] widths around the center of the
+/// top for each parcel and drops when the swinging parcel passes that spot.
+/// A wider spread means sloppier drops; [lag] seconds of reaction push the
+/// drop late, and late gets worse as the crane speeds up.
 RoundResult simulate({
   required PaceConfig pace,
-  required double accuracy,
-  required double reactAt,
-  double reaction = 0,
-  double slip = 0,
+  required double spread,
+  double lag = 0,
   int seed = 1,
   double limit = 600,
 }) {
@@ -29,46 +26,47 @@ RoundResult simulate({
     random: Random(seed),
   );
   round.begin();
-  int? decided;
-  double readyAt = 0;
+  int? aimedAt;
+  double aim = 0;
+  double? dropAt;
+  double previous = round.hangingX;
   for (double t = 0; t < limit && !round.isGameOver; t += 1 / 60) {
     round.tick(1 / 60);
-    final BeltObject? lead = round.lead;
-    if (lead == null ||
-        lead.position < reactAt ||
-        decided == lead.id ||
-        t < readyAt) {
+    final Parcel? hanging = round.hanging;
+    if (hanging == null) {
       continue;
     }
-    decided = lead.id;
-    if (lead.kind == ObjectKind.fragile) {
-      continue;
+    if (aimedAt != hanging.id) {
+      aimedAt = hanging.id;
+      // A faster crane makes every drop sloppier.
+      aim = (dice.nextDouble() * 2 - 1) * spread * round.swingRate / 2.1;
+      dropAt = null;
     }
-    readyAt = t + reaction;
-    final double chance =
-        accuracy - slip * (round.activeColors - 2 + round.lanes - 1);
-    if (dice.nextDouble() < chance) {
-      round.classify(lead.color);
-    } else {
-      final List<ObjectColor> others = round.colors
-          .where((ObjectColor c) => c != lead.color)
-          .toList();
-      round.classify(others[dice.nextInt(others.length)]);
+    final double reach = round.config.swingAmplitude * 0.98;
+    final double target = (round.topX + aim - round.wind * 0.34).clamp(
+      0.5 - reach,
+      0.5 + reach,
+    );
+    final double x = round.hangingX;
+    if (dropAt == null && (previous - target) * (x - target) <= 0) {
+      dropAt = t + lag;
+    }
+    previous = x;
+    if (dropAt != null && t >= dropAt) {
+      round.drop();
     }
   }
   return round.toResult();
 }
 
-/// Average round length of a weak player: slow to react, confused by colors.
+/// Average round length of a weak player: sloppy and a bit slow.
 double weakPlayer(PaceConfig pace) {
   var total = 0.0;
   for (var seed = 1; seed <= 12; seed++) {
     total += simulate(
       pace: pace,
-      accuracy: 1,
-      reactAt: 0.3,
-      reaction: 1.3,
-      slip: 0.01,
+      spread: 0.16,
+      lag: 0.03,
       seed: seed,
     ).durationSeconds;
   }
@@ -145,14 +143,12 @@ void main() {
     test('a strong player meets the hard part sooner', () {
       final RoundResult fixed = simulate(
         pace: PaceConfig.fixed,
-        accuracy: 1,
-        reactAt: 0.75,
+        spread: 0.005,
         limit: 90,
       );
       final RoundResult adaptive = simulate(
         pace: const PaceConfig(adaptive: true),
-        accuracy: 1,
-        reactAt: 0.75,
+        spread: 0.005,
         limit: 90,
       );
       expect(adaptive.reachedClock, greaterThan(fixed.reachedClock * 1.3));
@@ -211,7 +207,7 @@ void main() {
       )..begin();
       final Round normal = roundWith(paceAt(80));
       final Round fast = roundWith(paceAt(400));
-      expect(fast.beltSpeed / normal.beltSpeed, greaterThan(1.3));
+      expect(fast.swingRate / normal.swingRate, greaterThan(1.3));
     });
 
     test('a mercy round never starts with faster belts', () {
@@ -263,11 +259,7 @@ void main() {
 
     test('a round reports its top speed including the faster start', () {
       final Round round = Round(
-        config: const RoundConfig(
-          spawnInterval: 1000,
-          beltLength: 1000,
-          pace: PaceConfig(startSpeed: 1.5),
-        ),
+        config: const RoundConfig(pace: PaceConfig(startSpeed: 1.5)),
       )..begin();
       round.tick(0.05);
       expect(round.toResult().topSpeed, closeTo(1.5, 0.01));

@@ -14,10 +14,11 @@ class RoundConfig {
     this.swingSpeed = 2.1,
     this.swingAmplitude = 0.3,
     this.startWidth = 0.4,
-    this.minWidth = 0.045,
-    this.perfectTolerance = 0.014,
+    this.minWidth = 0.035,
+    this.perfectTolerance = 0.018,
     this.growEvery = 3,
     this.growAmount = 0.025,
+    this.palletShare = 0.75,
     this.dropSeconds = 0.34,
     this.combos = defaultComboTable,
     this.difficultySteps = defaultDifficultySteps,
@@ -68,6 +69,9 @@ class RoundConfig {
   /// up to [startWidth].
   final int growEvery;
   final double growAmount;
+
+  /// After a lost life the pallet is at least this share of [startWidth].
+  final double palletShare;
 
   /// Seconds a parcel takes to fall onto the tower.
   final double dropSeconds;
