@@ -1,3 +1,5 @@
+import 'package:postpop/core/ad_config.dart';
+
 /// Switches for a store build. Change a value here to bring a feature back.
 ///
 /// [ads] covers AdMob: rewarded buttons on the results screen, interstitials
@@ -9,10 +11,11 @@
 /// Google Play returns a price for them, so a build without products set up
 /// in the stores shows nothing. Remove-ads is listed only while [ads] is on.
 ///
-/// The products already exist in App Store Connect and Google Play. A build
-/// without store prices still hides the paid section.
+/// A release build keeps ads off until lib/core/ad_config.dart has the
+/// production units, and the paid section hidden until the stores return
+/// prices for the products in lib/services/catalog.dart.
 abstract final class ReleaseFlags {
-  static bool get ads => _ads;
+  static bool get ads => _ads && AdConfig.unitsReady;
 
   static const bool _ads = true;
 

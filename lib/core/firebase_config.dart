@@ -15,18 +15,18 @@ import 'package:firebase_core/firebase_core.dart';
 /// native config files are not needed because the options are passed here.
 abstract final class FirebaseConfig {
   static const FirebaseKeys ios = FirebaseKeys(
-    apiKey: 'AIzaSyCh4nuERdjVAq6mImjJm9IjenQp1ggA0RY',
-    appId: '1:523781502886:ios:204c481472a34fb3ba4167',
-    messagingSenderId: '523781502886',
-    projectId: 'postpop-75a6f',
+    apiKey: '',
+    appId: '',
+    messagingSenderId: '',
+    projectId: '',
     iosBundleId: 'com.postpopapp.game',
   );
 
   static const FirebaseKeys android = FirebaseKeys(
-    apiKey: 'AIzaSyAI9bUS90yGf_hbdXjbyNh3ev_xEPMvtNk',
-    appId: '1:523781502886:android:ba0e2e8fe15e0c66ba4167',
-    messagingSenderId: '523781502886',
-    projectId: 'postpop-75a6f',
+    apiKey: '',
+    appId: '',
+    messagingSenderId: '',
+    projectId: '',
   );
 
   /// Cloud Functions region. Must match `REGION` in backend/functions.
@@ -36,22 +36,20 @@ abstract final class FirebaseConfig {
   /// console gives after turning on Google sign-in. Its `REVERSED_CLIENT_ID`
   /// must also be a URL scheme in ios/Runner/Info.plist, or Google sign-in
   /// crashes, so the button stays hidden on iOS until both are in.
-  static const String googleIosClientId =
-      '523781502886-0vjser158tvlrq48bdfblh12giue193b.apps.googleusercontent.com';
+  static const String googleIosClientId = '';
 
   /// Web OAuth client (Authentication → Sign-in method → Google → Web SDK
   /// configuration → Web client ID). Android needs it to get an ID token.
-  static const String googleWebClientId =
-      '523781502886-car8mmr8hohdf2in9ubmtpoim5bnqkap.apps.googleusercontent.com';
+  static const String googleWebClientId = '';
 
   /// Sign in with Apple on iOS. The Runner entitlement and the App Store
   /// profile must include com.apple.developer.applesignin.
-  static const bool appleSignInReady = true;
+  static const bool appleSignInReady = false;
 
   /// Apple on Android uses the Services ID `com.postpopapp.game.signin` through
   /// Firebase's web handler. The iOS app still signs in natively; Firebase
   /// accepts that token because the provider lists bundle id `com.postpopapp.game`.
-  static const bool appleSignInAndroidReady = true;
+  static const bool appleSignInAndroidReady = false;
 }
 
 class FirebaseKeys {

@@ -61,7 +61,7 @@ Pendiente:
 1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
 2. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-3. (Opcional) **Vincular a Firebase** el proyecto `postpop-75a6f`, para ver
+3. (Opcional) **Vincular a Firebase** el proyecto `postpop-game`, para ver
    ingresos junto a la analítica.
 4. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios

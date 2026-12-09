@@ -4,7 +4,7 @@ El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: `postpop-75a6f` (el mismo de la analítica).
+Proyecto: `postpop-game` (el mismo de la analítica).
 
 ## Qué hay
 
@@ -76,7 +76,7 @@ jugadores entra en la capa gratuita, pero pon una alerta:
 
 ## 3. Authentication
 
-Hecho en Firebase (`postpop-75a6f`):
+Hecho en Firebase (`postpop-game`):
 
 - Anónimo, Google y Apple están habilitados.
 - Las huellas SHA de la clave de subida ya están en la app Android.
@@ -144,7 +144,7 @@ Desde un ordenador con Node 22:
 cd backend
 npm --prefix functions ci
 npx firebase-tools login
-npx firebase-tools deploy --only functions,firestore --project postpop-75a6f
+npx firebase-tools deploy --only functions,firestore --project postpop-game
 ```
 
 La primera vez tarda unos minutos y puede pedir que actives APIs (Cloud

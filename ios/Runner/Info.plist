@@ -30,22 +30,11 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.523781502886-0vjser158tvlrq48bdfblh12giue193b</string>
-			</array>
-		</dict>
-	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>GADApplicationIdentifier</key>
-	<!-- Real AdMob iOS app id. Unit ids stay on Google's test units in debug/profile. -->
-	<string>ca-app-pub-1413290666024098~8478918836</string>
+	<!-- Google's sample AdMob app id until PostPop has its own. See docs/admob-setup.md. -->
+	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Your choice lets POSTPOP show ads that fit you better. The game stays free either way.</string>
 	<key>SKAdNetworkItems</key>
@@ -55,8 +44,6 @@
 			<string>cstr6suwn9.skadnetwork</string>
 		</dict>
 	</array>
-	<key>GIDClientID</key>
-	<string>523781502886-0vjser158tvlrq48bdfblh12giue193b.apps.googleusercontent.com</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

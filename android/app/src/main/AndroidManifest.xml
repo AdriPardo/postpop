@@ -16,7 +16,7 @@
         <!-- Real AdMob Android app id. Unit ids stay on Google's test units in debug/profile. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-1413290666024098~5321051267" />
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <!-- Analytics stays off until the player says yes in the game. -->
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />

@@ -5,7 +5,7 @@
  */
 const assert = require('node:assert/strict');
 
-const PROJECT = 'postpop-75a6f';
+const PROJECT = 'postpop-game';
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
 const FUNCTIONS = `http://127.0.0.1:5001/${PROJECT}/europe-west1`;
 const FIRESTORE = `http://127.0.0.1:8080/v1/projects/${PROJECT}/databases/(default)/documents`;

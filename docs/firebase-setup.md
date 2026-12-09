@@ -56,7 +56,7 @@ Fastfile), and Android removes the `AD_ID` permission.
 ## Android native file
 
 `android/app/google-services.json` is not in the repository. The Android app
-in project `postpop-75a6f` is already named in `lib/core/firebase_config.dart`,
+in project `postpop-game` is already named in `lib/core/firebase_config.dart`,
 and the game calls `Firebase.initializeApp` with those options, so a release
 build does not need the file.
 
