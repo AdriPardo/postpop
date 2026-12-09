@@ -1,15 +1,14 @@
-/// Colors a round can sort.
+/// Colors a parcel can have.
 ///
-/// Declaration order is the left-to-right order of the containers. A round
-/// starts with the first three and unlocks the rest through its difficulty
-/// schedule, so a new color always adds a container on the right.
+/// The color is the parcel's look and the target of color missions. It does
+/// not change where the parcel may land.
 enum ObjectColor { red, blue, yellow, green, purple }
 
-/// What an object asks of the player, on top of its color.
+/// What a parcel asks of the player, on top of landing it.
 ///
-/// - [normal]: tap the container of its color.
-/// - [wild]: any container is correct and scores double.
-/// - [bomb]: do not tap. Letting it leave the belt is the correct play.
-/// - [chameleon]: switches to another color halfway down the belt.
-/// - [coin]: a normal object that also drops one coin when sorted.
-enum ObjectKind { normal, wild, bomb, chameleon, coin }
+/// - [normal]: land it on the tower.
+/// - [golden]: urgent mail. Scores double.
+/// - [fragile]: must land well centered or it breaks and costs a life.
+/// - [heavy]: swings faster and drops faster.
+/// - [coin]: a normal parcel that also drops one coin when it lands.
+enum ObjectKind { normal, golden, fragile, heavy, coin }

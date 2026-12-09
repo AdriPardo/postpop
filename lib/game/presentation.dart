@@ -3,13 +3,13 @@ import 'package:flutter/painting.dart';
 import 'package:postpop/game/playfield_palette.dart';
 import 'package:postpop/progression/cosmetics.dart';
 
-/// How an object is drawn. The hit rules do not read this.
-enum ObjectShape { rounded, circle, diamond, hexagon, star }
+/// How a parcel is drawn. The rules do not read this.
+enum ObjectShape { envelope, box, postcard, stamp, gift }
 
-/// Extra marks on the belt. The conveyor motion itself stays.
+/// Pattern on the sky behind the tower.
 enum BackgroundMotif { plain, stripes, dots }
 
-/// Container decoration. The frame size stays the layout's frame.
+/// How the crane is drawn. Taps work the same with either.
 enum ContainerLook { classic, slim }
 
 /// Colors and shapes for one round. Sorting colors never change with a theme.
@@ -33,7 +33,7 @@ class Presentation {
     beltStripe: PlayfieldPalette.beltStripe,
     rail: PlayfieldPalette.rail,
     motif: PlayfieldPalette.mist,
-    objectShape: ObjectShape.rounded,
+    objectShape: ObjectShape.envelope,
     backgroundMotif: BackgroundMotif.plain,
     containerLook: ContainerLook.classic,
   );
@@ -247,11 +247,11 @@ Presentation resolvePresentation({
     rail: theme.rail,
     motif: const Color(0x66FFFFFF),
     objectShape: switch (objectSkinId) {
-      CosmeticIds.skinRound => ObjectShape.circle,
-      CosmeticIds.skinDiamond => ObjectShape.diamond,
-      CosmeticIds.skinHexagon => ObjectShape.hexagon,
-      CosmeticIds.skinStar => ObjectShape.star,
-      _ => ObjectShape.rounded,
+      CosmeticIds.skinRound => ObjectShape.box,
+      CosmeticIds.skinDiamond => ObjectShape.postcard,
+      CosmeticIds.skinHexagon => ObjectShape.stamp,
+      CosmeticIds.skinStar => ObjectShape.gift,
+      _ => ObjectShape.envelope,
     },
     backgroundMotif: switch (backgroundId) {
       CosmeticIds.backgroundStripe => BackgroundMotif.stripes,

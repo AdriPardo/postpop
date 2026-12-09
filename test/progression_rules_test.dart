@@ -31,7 +31,7 @@ void main() {
     test('a wild object is correct in any container and scores double', () {
       final Round round = quiet();
       round.objects.clear();
-      round.spawn(color: ObjectColor.red, kind: ObjectKind.wild, position: 0.2);
+      round.spawn(color: ObjectColor.red, kind: ObjectKind.golden, position: 0.2);
       final ClassificationResult result = round.classify(ObjectColor.yellow);
       expect(result.verdict, ClassificationVerdict.correct);
       expect(result.pointsAwarded, 20);
@@ -41,7 +41,7 @@ void main() {
     test('tapping a bomb costs a life, letting it pass scores', () {
       final Round round = quiet();
       round.objects.clear();
-      round.spawn(color: ObjectColor.red, kind: ObjectKind.bomb, position: 0.3);
+      round.spawn(color: ObjectColor.red, kind: ObjectKind.fragile, position: 0.3);
       final ClassificationResult tapped = round.classify(ObjectColor.red);
       expect(tapped.verdict, ClassificationVerdict.wrong);
       expect(round.lives, 2);
@@ -49,7 +49,7 @@ void main() {
 
       round.spawn(
         color: ObjectColor.blue,
-        kind: ObjectKind.bomb,
+        kind: ObjectKind.fragile,
         position: 0.95,
       );
       round.tick(1);
@@ -64,7 +64,7 @@ void main() {
       round.objects.clear();
       final chameleon = round.spawn(
         color: ObjectColor.red,
-        kind: ObjectKind.chameleon,
+        kind: ObjectKind.heavy,
         position: 0.3,
       )!;
       final ObjectColor next = chameleon.alternateColor!;
@@ -130,7 +130,7 @@ void main() {
         steps: const <DifficultyStep>[
           DifficultyStep(atSeconds: 1, colors: 4),
           DifficultyStep(atSeconds: 2, lanes: 2),
-          DifficultyStep(atSeconds: 3, unlock: ObjectKind.bomb),
+          DifficultyStep(atSeconds: 3, unlock: ObjectKind.fragile),
         ],
       );
       expect(round.activeColors, 3);
@@ -151,9 +151,9 @@ void main() {
       expect(round.laneSpeed(1), greaterThan(round.laneSpeed(0)));
       round.tick(2.2);
       round.tick(1);
-      expect(round.unlockedKinds, contains(ObjectKind.bomb));
-      expect(round.lastUnlockedKind, ObjectKind.bomb);
-      expect(round.spawn()!.kind, ObjectKind.bomb);
+      expect(round.unlockedKinds, contains(ObjectKind.fragile));
+      expect(round.lastUnlockedKind, ObjectKind.fragile);
+      expect(round.spawn()!.kind, ObjectKind.fragile);
     });
 
     test('an object on the faster belt can overtake and become the lead', () {

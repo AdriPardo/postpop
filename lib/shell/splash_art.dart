@@ -3,6 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import 'package:postpop/game/postpop_playfield.dart';
+import 'package:postpop/game/presentation.dart';
+import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/shell/postpop_colors.dart';
 
 /// Timeline of the splash intro, as fractions of [SplashArt.introDuration].
@@ -10,7 +13,7 @@ abstract final class SplashBeats {
   /// The three native-splash dots breathe, then two more colors pop in.
   static const double dotsEnd = 0.2;
 
-  /// The dots fly out and weave their ribbons into a knot.
+  /// The dots give way to parcels that drop into a tower.
   static const double weaveStart = 0.16;
   static const double weaveEnd = 0.56;
 
@@ -60,7 +63,7 @@ double _backOut(double x) {
   return 1 + c3 * math.pow(x - 1, 3) + c1 * math.pow(x - 1, 2);
 }
 
-/// Paints the splash: glow, rays, the weaving ribbons, flying dots, the
+/// Paints the splash: glow, rays, the parcels stacking up, the
 /// shockwave and the confetti. Text is laid out by the screen on top.
 ///
 /// [t] is intro progress 0..1. [loop] is a 0..1 ambient phase that keeps
@@ -192,135 +195,46 @@ class SplashPainter extends CustomPainter {
     }
   }
 
-  /// Point on ribbon [i] at [s] (0..1 along the ribbon).
-  Offset _ribbonPoint(int i, double s, Offset c, double u, double settle) {
-    final double base = -math.pi / 2 + i * 2 * math.pi / 5;
-    final double theta = base + s * 2 * math.pi * 0.92;
-    final double wave =
-        math.sin(5 * theta + i * 1.3 + loop * 2 * math.pi) *
-        (0.045 + 0.02 * settle);
-    final double r = u * (0.32 + wave);
-    final Offset ring = c + Offset(math.cos(theta), math.sin(theta)) * r;
-    // The first stretch leaves from the dot's row position so the ribbon
-    // grows out of the dot.
-    final Offset start = _rowPosition(i, c, u);
-    final double out = _easeOut(math.min(1, s * 5));
-    return Offset.lerp(start, ring, out)!;
-  }
-
-  static Offset _rowPosition(int i, Offset c, double u) {
-    // Native order: red, blue, yellow in the middle; green and purple at
-    // the ends once they pop in.
-    const List<double> slots = <double>[-1, 0, 1, -2, 2];
-    return c + Offset(slots[i] * SplashArt.nativeDotGap * u, 0);
-  }
-
+  /// Five parcels drop in, one after another, into a little tower.
   void _paintRibbons(Canvas canvas, Offset c, double u, double weave) {
-    if (weave <= 0) {
-      return;
-    }
-    final double settle = _seg(t, SplashBeats.weaveEnd, 1);
-    const int samples = 90;
-    for (var i = 0; i < 5; i++) {
-      // Each ribbon starts a beat after the previous one.
-      final double local = _seg(weave, i * 0.06, 0.76 + i * 0.06);
-      if (local <= 0) {
+    final double h = u * 0.085;
+    final double bottom = c.dy + h * 2.5;
+    for (var i = 0; i < ObjectColor.values.length; i++) {
+      final double start = i / ObjectColor.values.length;
+      final double k = _seg(weave, start, start + 0.26);
+      if (k <= 0) {
         continue;
       }
-      // A comet of fixed length: once the ribbon has left the center its
-      // tail leaves too, so the middle stays clear for the word.
-      final double tail = math.max(0, local - 0.8);
-      final Path path = Path();
-      final int n = math.max(2, (samples * (local - tail)).round());
-      for (var k = 0; k <= n; k++) {
-        final double s = tail + (local - tail) * k / n;
-        final Offset p = _ribbonPoint(i, s, c, u, settle);
-        if (k == 0) {
-          path.moveTo(p.dx, p.dy);
-        } else {
-          path.lineTo(p.dx, p.dy);
-        }
-      }
-      final Color color = SplashArt.ribbons[i];
-      final double width = u * 0.034;
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = width * 2.2
-          ..color = color.withValues(alpha: 0.28)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 0.9),
-      );
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = width
-          ..color = color,
-      );
-      // Glossy highlight along the top of the ribbon.
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = width * 0.28
-          ..color = const Color(0x66FFFFFF),
+      final double width = u * (0.42 - i * 0.035);
+      final double restY = bottom - (i + 1) * h;
+      final double fromY = c.dy - u * 0.75;
+      final double y = fromY + (restY - fromY) * k * k;
+      final double wobble = (1 - k) * math.sin(i * 1.7) * u * 0.08;
+      ParcelArt.draw(
+        canvas,
+        Rect.fromLTWH(c.dx - width / 2 + wobble, y, width, h),
+        ObjectShape.envelope,
+        ObjectColor.values[i],
+        ObjectKind.normal,
       );
     }
   }
 
+  /// The three native-splash dots, until the parcels take over.
   void _paintDots(Canvas canvas, Offset c, double u, double weave) {
-    final double pop = _seg(t, 0.06, SplashBeats.dotsEnd);
-    for (var i = 0; i < 5; i++) {
-      double radius = SplashArt.nativeDotRadius * u;
-      if (i >= 3) {
-        // Green and purple pop in after the native three.
-        final double p = _seg(pop, (i - 3) * 0.35, 0.65 + (i - 3) * 0.35);
-        if (p <= 0) {
-          continue;
-        }
-        radius *= _backOut(p);
-      } else {
-        // The native three breathe once before they fly.
-        final double breathe = math.sin(_seg(t, 0, 0.14) * math.pi);
-        radius *= 1 + 0.18 * breathe;
-      }
-      final double local = _seg(weave, i * 0.06, 0.76 + i * 0.06);
-      final double settle = _seg(t, SplashBeats.weaveEnd, 1);
-      final Offset p = local <= 0
-          ? _rowPosition(i, c, u)
-          : _ribbonPoint(i, local, c, u, settle);
-      // Squash in the direction of travel while flying.
-      final double speed = local > 0 && local < 1 ? 1 : 0;
-      final Color color = SplashArt.ribbons[i];
-      final double r = radius * (1 + 0.15 * speed);
+    final double fade =
+        1 -
+        _easeOut(
+          _seg(t, SplashBeats.dotsEnd - 0.06, SplashBeats.weaveStart + 0.08),
+        );
+    if (fade <= 0) {
+      return;
+    }
+    for (var i = 0; i < 3; i++) {
       canvas.drawCircle(
-        p,
-        r * 1.6,
-        Paint()
-          ..color = color.withValues(alpha: 0.35)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.8),
-      );
-      canvas.drawCircle(
-        p,
-        r,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            p + Offset(-r * 0.35, -r * 0.4),
-            r * 1.4,
-            <Color>[
-              Color.lerp(color, const Color(0xFFFFFFFF), 0.55)!,
-              color,
-              Color.lerp(color, const Color(0xFF000000), 0.35)!,
-            ],
-            const <double>[0, 0.45, 1],
-          ),
+        c + Offset((i - 1) * SplashArt.nativeDotGap * u, 0),
+        SplashArt.nativeDotRadius * u,
+        Paint()..color = SplashArt.ribbons[i].withValues(alpha: fade),
       );
     }
   }

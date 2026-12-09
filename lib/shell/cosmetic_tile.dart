@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:postpop/game/postpop_playfield.dart';
 import 'package:postpop/game/presentation.dart';
+import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/progression/cosmetics.dart';
 import 'package:postpop/shell/strings.dart';
 import 'package:postpop/shell/postpop_colors.dart';
 import 'package:postpop/shell/postpop_widgets.dart';
 
-/// Small preview of a cosmetic: theme colors, an object shape, a bin, or a
-/// belt pattern.
+/// Small preview of a cosmetic: theme colors, a parcel style, a crane, or a
+/// sky pattern.
 class CosmeticPreview extends StatelessWidget {
   const CosmeticPreview({required this.cosmetic, super.key});
 
@@ -34,23 +36,25 @@ class CosmeticPreview extends StatelessWidget {
             ),
           ),
           alignment: Alignment.center,
-          child: Container(
-            width: 18,
-            height: 36,
-            decoration: BoxDecoration(
-              color: colors.belt,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: colors.rail, width: 2),
-            ),
-            alignment: Alignment.center,
-            child: Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: PostPopColors.sorting[0],
-                shape: BoxShape.circle,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: <Widget>[
+              for (var i = 2; i >= 0; i--)
+                Container(
+                  width: 14.0 + i * 5,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: PostPopColors.sorting[i],
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              Container(
+                width: 34,
+                height: 6,
+                margin: const EdgeInsets.only(bottom: 6),
+                color: colors.rail,
               ),
-            ),
+            ],
           ),
         );
       case CosmeticSlot.objectSkin:
@@ -60,15 +64,32 @@ class CosmeticPreview extends StatelessWidget {
           child: CustomPaint(painter: _ShapePainter(cosmetic.id)),
         );
       case CosmeticSlot.container:
+        final bool slim = cosmetic.id == CosmeticIds.containerSlim;
         return Container(
           width: 48,
           height: 48,
           decoration: BoxDecoration(
-            color: PostPopColors.sorting[1],
+            color: PostPopColors.surfaceHigh,
             borderRadius: BorderRadius.circular(12),
-            border: cosmetic.id == CosmeticIds.containerSlim
-                ? Border.all(color: PostPopColors.cream, width: 3)
-                : null,
+          ),
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: 8),
+              Container(
+                height: slim ? 3 : 7,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                color: PostPopColors.sun,
+              ),
+              Container(width: 2, height: 14, color: PostPopColors.mist),
+              Container(
+                width: 22,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: PostPopColors.sorting[1],
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+            ],
           ),
         );
       case CosmeticSlot.title:
@@ -114,52 +135,28 @@ class _ShapePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()..color = PostPopColors.sorting[0];
-    final Rect rect = Offset.zero & size;
-    final Rect inner = rect.deflate(6);
-    switch (id) {
-      case CosmeticIds.skinRound:
-        canvas.drawCircle(rect.center, inner.width / 2, paint);
-      case CosmeticIds.skinDiamond:
-        canvas.drawPath(
-          Path()
-            ..moveTo(inner.center.dx, inner.top)
-            ..lineTo(inner.right, inner.center.dy)
-            ..lineTo(inner.center.dx, inner.bottom)
-            ..lineTo(inner.left, inner.center.dy)
-            ..close(),
-          paint,
-        );
-      case CosmeticIds.skinHexagon:
-        final Path p = Path();
-        for (var i = 0; i < 6; i++) {
-          final double a = 3.14159 / 6 + i * 3.14159 / 3;
-          final Offset o =
-              inner.center + Offset.fromDirection(a, inner.width / 2);
-          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
-        }
-        canvas.drawPath(p..close(), paint);
-      case CosmeticIds.skinStar:
-        final Path p = Path();
-        for (var i = 0; i < 10; i++) {
-          final double a = -3.14159 / 2 + i * 3.14159 / 5;
-          final double r = i.isEven ? inner.width / 2 : inner.width / 4.4;
-          final Offset o = inner.center + Offset.fromDirection(a, r);
-          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
-        }
-        canvas.drawPath(p..close(), paint);
-      default:
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromCenter(
-              center: rect.center,
-              width: inner.width,
-              height: inner.height * 0.8,
-            ),
-            const Radius.circular(10),
-          ),
-          paint,
-        );
+    final ObjectShape shape = switch (id) {
+      CosmeticIds.skinRound => ObjectShape.box,
+      CosmeticIds.skinDiamond => ObjectShape.postcard,
+      CosmeticIds.skinHexagon => ObjectShape.stamp,
+      CosmeticIds.skinStar => ObjectShape.gift,
+      _ => ObjectShape.envelope,
+    };
+    final double h = size.height * 0.34;
+    for (var i = 0; i < 2; i++) {
+      final double w = size.width * (i == 0 ? 0.95 : 0.8);
+      ParcelArt.draw(
+        canvas,
+        Rect.fromLTWH(
+          (size.width - w) / 2,
+          size.height - h * (i + 1) - 4,
+          w,
+          h,
+        ),
+        shape,
+        i == 0 ? ObjectColor.red : ObjectColor.blue,
+        ObjectKind.normal,
+      );
     }
   }
 

@@ -41,7 +41,7 @@ RoundResult simulate({
       continue;
     }
     decided = lead.id;
-    if (lead.kind == ObjectKind.bomb) {
+    if (lead.kind == ObjectKind.fragile) {
       continue;
     }
     readyAt = t + reaction;

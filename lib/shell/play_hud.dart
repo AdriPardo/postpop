@@ -169,7 +169,9 @@ class _Hearts extends StatelessWidget {
               child: Icon(
                 i < lives ? Icons.favorite_rounded : Icons.heart_broken_rounded,
                 key: ValueKey<bool>(i < lives),
-                color: i < lives ? PostPopColors.coral : const Color(0x55FFFFFF),
+                color: i < lives
+                    ? PostPopColors.coral
+                    : const Color(0x55FFFFFF),
                 size: 28,
               ),
             ),

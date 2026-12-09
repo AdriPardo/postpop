@@ -14,6 +14,7 @@ abstract final class PlayfieldPalette {
   static const Color mist = Color(0xFFB9C2E6);
   static const Color coral = Color(0xFFFF5C7A);
   static const Color gold = Color(0xFFFFC93C);
+  static const Color mint = Color(0xFF7EEBAE);
   static const Color belt = Color(0xFF232C57);
   static const Color beltStripe = Color(0xFF2F3A6E);
   static const Color rail = Color(0xFF3D4A8A);

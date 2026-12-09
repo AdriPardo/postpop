@@ -238,7 +238,7 @@ void main() {
         noveltyGap: 0,
         difficultySteps: <DifficultyStep>[
           DifficultyStep(atSeconds: 1, colors: 4),
-          DifficultyStep(atSeconds: 5, unlock: ObjectKind.wild),
+          DifficultyStep(atSeconds: 5, unlock: ObjectKind.golden),
         ],
       ),
     );
@@ -265,7 +265,7 @@ void main() {
 
     // A special object only shows a banner; the belt keeps moving.
     round.tick(5);
-    expect(round.unlockedKinds, contains(ObjectKind.wild));
+    expect(round.unlockedKinds, contains(ObjectKind.golden));
     expect(round.frozen, isFalse);
   });
 
@@ -306,7 +306,7 @@ void main() {
     );
     round.spawn(color: ObjectColor.red, position: 0.5);
     round.classify(ObjectColor.blue);
-    round.spawn(color: ObjectColor.red, position: 0.5, kind: ObjectKind.bomb);
+    round.spawn(color: ObjectColor.red, position: 0.5, kind: ObjectKind.fragile);
     round.classify(ObjectColor.red);
     final result = round.toResult();
     expect(result.livesLostToWrongTaps, 1);

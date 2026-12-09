@@ -560,7 +560,9 @@ class _Row extends StatelessWidget {
         color: entry.isMe ? PostPopColors.surfaceHigh : PostPopColors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: entry.isMe ? PostPopColors.sun : accent ?? PostPopColors.stroke,
+          color: entry.isMe
+              ? PostPopColors.sun
+              : accent ?? PostPopColors.stroke,
           width: entry.isMe ? 2 : 1,
         ),
       ),

@@ -511,7 +511,11 @@ class _DayCell extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           if (done)
-            const Icon(Icons.check_rounded, color: PostPopColors.cream, size: 18)
+            const Icon(
+              Icons.check_rounded,
+              color: PostPopColors.cream,
+              size: 18,
+            )
           else if (big)
             const Icon(
               Icons.card_giftcard_rounded,

@@ -142,7 +142,7 @@ void main() {
       game.update(0.02);
       final BeltObject? lead = game.round.lead;
       if (lead != null &&
-          lead.kind != ObjectKind.bomb &&
+          lead.kind != ObjectKind.fragile &&
           lead.position > 0.74) {
         game.pressContainer(pointer, lead.color);
         game.releasePointer(pointer);

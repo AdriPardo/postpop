@@ -94,12 +94,12 @@ const List<AchievementDefinition> achievementCatalog = <AchievementDefinition>[
   AchievementDefinition(
     id: 'sorted',
     stat: LifetimeStat.sorted,
-    targets: <int>[1000, 5000, 20000, 60000, 150000],
+    targets: <int>[300, 2000, 8000, 25000, 60000],
   ),
   AchievementDefinition(
     id: 'perfects',
     stat: LifetimeStat.perfects,
-    targets: <int>[250, 1500, 6000, 20000, 50000],
+    targets: <int>[100, 600, 2500, 8000, 20000],
   ),
   AchievementDefinition(
     id: 'fevers',
@@ -139,12 +139,12 @@ const List<AchievementDefinition> achievementCatalog = <AchievementDefinition>[
   AchievementDefinition(
     id: 'score',
     stat: LifetimeStat.bestScore,
-    targets: <int>[5000, 15000, 40000, 80000, 150000],
+    targets: <int>[2000, 6000, 15000, 35000, 70000],
   ),
   AchievementDefinition(
     id: 'combo',
     stat: LifetimeStat.bestCombo,
-    targets: <int>[30, 75, 150, 300, 500],
+    targets: <int>[20, 40, 80, 150, 250],
   ),
   AchievementDefinition(
     id: 'coins',

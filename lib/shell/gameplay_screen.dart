@@ -41,25 +41,19 @@ class GameplayArgs {
   final GameMode mode;
 }
 
-/// The opening of a first-ever round: slower, scripted, with the schedule
-/// pushed back so the player learns the verb before anything new appears.
+/// The opening of a first-ever round: a slower crane, and the schedule
+/// pushed back so the player learns the tap before anything new appears.
 RoundConfig tutorialConfig() {
   return RoundConfig(
-    beltSpeed: 0.22,
-    spawnInterval: 1.8,
+    swingSpeed: 1.5,
+    perfectTolerance: 0.02,
     difficultySteps: <DifficultyStep>[
-      DifficultyStep(atSeconds: 14, beltSpeed: 0.28),
-      DifficultyStep(atSeconds: 20, spawnInterval: 1.4),
       for (final DifficultyStep step in defaultDifficultySteps)
         DifficultyStep(
           atSeconds: step.atSeconds + 20,
-          beltSpeed: step.beltSpeed,
-          spawnInterval: step.spawnInterval,
-          colors: step.colors,
-          lanes: step.lanes,
-          wave: step.wave,
           unlock: step.unlock,
-          swaps: step.swaps,
+          wind: step.wind,
+          sway: step.sway,
         ),
     ],
   );
@@ -113,8 +107,6 @@ class _GameplayScreenState extends State<GameplayScreen>
   int _seenEvent = 0;
   int _seenMilestones = 0;
   int _seenUnlock = 0;
-  int _seenSwapWarning = 0;
-  int _seenSwap = 0;
   bool _seenFever = false;
   RoundSettlement? _settlement;
   _Notice? _notice;
@@ -170,14 +162,6 @@ class _GameplayScreenState extends State<GameplayScreen>
       ),
       GameMode.endless when _tutorial => Round(
         config: tutorialConfig(),
-        scriptedColors: const <ObjectColor>[
-          ObjectColor.red,
-          ObjectColor.blue,
-          ObjectColor.yellow,
-          ObjectColor.blue,
-          ObjectColor.red,
-          ObjectColor.yellow,
-        ],
         knownNovelties: known,
       ),
       GameMode.endless => Round(
@@ -198,7 +182,8 @@ class _GameplayScreenState extends State<GameplayScreen>
         fever: s.fever,
         dodged: s.dodged,
         coin: s.coinPlus,
-        swap: s.swapCue,
+        grow: s.grow,
+        broken: s.broken,
       ),
     );
     game.guide = _tutorial;
@@ -332,16 +317,6 @@ class _GameplayScreenState extends State<GameplayScreen>
       _seenUnlock = snapshot.unlockSerial;
       _announce(services, snapshot);
     }
-    if (snapshot.swapWarningSerial > _seenSwapWarning) {
-      _seenSwapWarning = snapshot.swapWarningSerial;
-      // Heard and felt, so the warning works without looking at the bins.
-      services.audio.play(AudioCue.unlock, rate: 1.25);
-      services.haptics.fire(HapticCue.milestone);
-    }
-    if (snapshot.swapSerial > _seenSwap) {
-      _seenSwap = snapshot.swapSerial;
-      services.haptics.fire(HapticCue.heavy);
-    }
     if (snapshot.milestonesReached > _seenMilestones) {
       _seenMilestones = snapshot.milestonesReached;
       services.analytics.track(
@@ -437,29 +412,15 @@ class _GameplayScreenState extends State<GameplayScreen>
     services.progress.firstTimeTip(noveltyTip(key));
     final Strings s = Strings.of(context);
     final _Splash? splash = switch (snapshot.lastUnlock) {
-      RoundUnlock.color => _Splash(
-        headline: s.splashNewColor,
-        title: s
-            .colorName(ObjectColor.values[snapshot.activeColors - 1])
-            .toUpperCase(),
-        color: PostPopColors.sorting[snapshot.activeColors - 1],
-        icon: Icons.add_rounded,
-      ),
-      RoundUnlock.lane => _Splash(
-        headline: s.splashNewBelt,
-        title: s.beltCount(snapshot.lanes).toUpperCase(),
+      RoundUnlock.wind => _Splash(
+        headline: s.splashWind,
+        title: s.windTitle.toUpperCase(),
         color: PostPopColors.sky,
-        icon: Icons.view_column_rounded,
+        icon: Icons.air_rounded,
       ),
-      RoundUnlock.wave => _Splash(
-        headline: s.splashWave,
-        title: s.waveCount(_game?.round.wave ?? 2).toUpperCase(),
-        color: PostPopColors.sun,
-        icon: Icons.dynamic_feed_rounded,
-      ),
-      RoundUnlock.swap => _Splash(
-        headline: s.splashSwap,
-        title: s.swapTitle.toUpperCase(),
+      RoundUnlock.sway => _Splash(
+        headline: s.splashSway,
+        title: s.swayTitle.toUpperCase(),
         color: PostPopColors.coral,
         icon: Icons.swap_horiz_rounded,
       ),
@@ -473,51 +434,41 @@ class _GameplayScreenState extends State<GameplayScreen>
         _splash = splash;
         _splashSerial += 1;
       });
-      final bool firstExtraBelt =
-          snapshot.lastUnlock == RoundUnlock.lane && snapshot.lanes == 2;
-      final bool firstSwaps = snapshot.lastUnlock == RoundUnlock.swap;
+      final RoundUnlock unlock = snapshot.lastUnlock;
       _splashTimer = Timer(const Duration(milliseconds: 2400), () {
         if (!mounted) {
           return;
         }
         setState(() => _splash = null);
-        if (firstExtraBelt && services.progress.firstTimeTip('belts')) {
-          // The tip waits for the splash so the two do not overlap.
-          _showNotice(
-            _Notice(
-              icon: Icons.view_column_rounded,
-              title: s.beltCount(2),
-              body: s.newBeltHint,
-              color: PostPopColors.sky,
-            ),
-            seconds: 4.5,
-          );
-        } else if (firstSwaps && services.progress.firstTimeTip('swaps')) {
-          _showNotice(
-            _Notice(
-              icon: Icons.swap_horiz_rounded,
-              title: s.swapTitle,
-              body: s.swapHint,
-              color: PostPopColors.coral,
-            ),
-            seconds: 5,
-          );
-        }
+        // The tip waits for the splash so the two do not overlap.
+        _showNotice(
+          _Notice(
+            icon: unlock == RoundUnlock.wind
+                ? Icons.air_rounded
+                : Icons.swap_horiz_rounded,
+            title: unlock == RoundUnlock.wind ? s.windTitle : s.swayTitle,
+            body: unlock == RoundUnlock.wind ? s.windHint : s.swayHint,
+            color: unlock == RoundUnlock.wind
+                ? PostPopColors.sky
+                : PostPopColors.coral,
+          ),
+          seconds: 4.5,
+        );
       });
       return;
     }
     final _Notice? notice = switch (snapshot.lastUnlock) {
       RoundUnlock.kind when snapshot.lastUnlockedKind != null => _Notice(
         icon: switch (snapshot.lastUnlockedKind!) {
-          ObjectKind.bomb => Icons.dangerous_rounded,
-          ObjectKind.wild => Icons.auto_awesome_rounded,
-          ObjectKind.chameleon => Icons.change_circle_rounded,
+          ObjectKind.fragile => Icons.wine_bar_rounded,
+          ObjectKind.golden => Icons.auto_awesome_rounded,
+          ObjectKind.heavy => Icons.fitness_center_rounded,
           ObjectKind.coin => Icons.monetization_on_rounded,
           ObjectKind.normal => Icons.circle,
         },
         title: s.kindTitle(snapshot.lastUnlockedKind!),
         body: s.kindBody(snapshot.lastUnlockedKind!),
-        color: snapshot.lastUnlockedKind == ObjectKind.bomb
+        color: snapshot.lastUnlockedKind == ObjectKind.fragile
             ? PostPopColors.coral
             : PostPopColors.sun,
       ),
@@ -536,27 +487,26 @@ class _GameplayScreenState extends State<GameplayScreen>
       case RoundEvent.gameOver:
         services.audio.play(AudioCue.gameOver);
         services.haptics.fire(HapticCue.heavy);
-      case RoundEvent.correct:
+      case RoundEvent.placed:
         if (snapshot.lastEventMilestone) {
           services.audio.play(AudioCue.combo);
           services.haptics.fire(HapticCue.milestone);
         } else if (snapshot.lastEventPerfect) {
-          services.audio.play(AudioCue.perfect);
+          // Each perfect in a row rings a little higher.
+          final double rate =
+              1 + math.min(_game?.round.perfectStreak ?? 0, 12) * 0.04;
+          services.audio.play(AudioCue.perfect, rate: rate);
           services.haptics.fire(HapticCue.success);
         } else {
-          final double rate = 1 + math.min(snapshot.combo, 24) * 0.015;
-          services.audio.play(AudioCue.correct, rate: rate);
-          services.haptics.fire(HapticCue.success);
+          services.audio.play(AudioCue.correct);
+          services.haptics.fire(HapticCue.tap);
         }
-      case RoundEvent.wrong || RoundEvent.miss:
+      case RoundEvent.miss:
         services.audio.play(AudioCue.wrong);
         services.haptics.fire(HapticCue.mistake);
-      case RoundEvent.bomb:
+      case RoundEvent.broken:
         services.audio.play(AudioCue.bomb);
         services.haptics.fire(HapticCue.heavy);
-      case RoundEvent.dodged:
-        services.audio.play(AudioCue.button);
-        services.haptics.fire(HapticCue.tap);
       case RoundEvent.none:
         break;
     }
@@ -595,8 +545,6 @@ class _GameplayScreenState extends State<GameplayScreen>
     _seenEvent = 0;
     _seenMilestones = 0;
     _seenUnlock = 0;
-    _seenSwapWarning = 0;
-    _seenSwap = 0;
     _seenFever = false;
     _splashTimer?.cancel();
     setState(() {
@@ -838,8 +786,8 @@ class _GameplayScreenState extends State<GameplayScreen>
                           Positioned.fill(
                             child: IgnorePointer(
                               child: Align(
-                                // High on the belts, so the objects about to
-                                // reach the bins stay in sight.
+                                // Between the crane and the tower, so the
+                                // swinging parcel stays in sight.
                                 alignment: const Alignment(0, -0.55),
                                 child: _SplashView(
                                   key: ValueKey<int>(_splashSerial),
@@ -957,7 +905,7 @@ class _GameplayScreenState extends State<GameplayScreen>
   }
 }
 
-/// The 3, 2, 1 shown over the frozen belt before play resumes.
+/// The 3, 2, 1 shown over the frozen crane before play resumes.
 class _CountdownView extends StatelessWidget {
   const _CountdownView({required this.value});
 
@@ -996,7 +944,7 @@ class _CountdownView extends StatelessWidget {
   }
 }
 
-/// Big centered announcement for a new color, belt, or wave.
+/// Big centered announcement for wind or sway.
 class _Splash {
   const _Splash({
     required this.headline,

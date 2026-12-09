@@ -40,7 +40,7 @@ class Strings implements ReminderCopy {
 
   // General.
   String get tagline =>
-      _t('A simple game. One more round.', 'Un juego simple. Otra ronda más.');
+      _t('Stack the mail. One more round.', 'Apila el correo. Otra ronda más.');
   String get back => _t('Back', 'Atrás');
   String get letsGo => _t("Let's go", '¡A jugar!');
   String get loading => _t('Loading', 'Cargando');
@@ -50,7 +50,7 @@ class Strings implements ReminderCopy {
   String get resume => _t('Resume', 'Seguir');
   String get pause => _t('Pause', 'Pausa');
   String get paused => _t('Paused', 'Pausa');
-  String get beltFrozen => _t('The belt is frozen.', 'La cinta está parada.');
+  String get beltFrozen => _t('The crane is stopped.', 'La grúa está parada.');
   String get quitWarning => _t(
     'Leaving ends this round. Your coins and progress are saved.',
     'Si sales, la ronda termina. Tus monedas y tu progreso se guardan.',
@@ -97,8 +97,10 @@ class Strings implements ReminderCopy {
   String missionsLeft(int done, int total) =>
       _t('$done of $total done today', '$done de $total completadas hoy');
   String get dailyRun => _t('Daily run', 'Reto del día');
-  String get dailyRunHint =>
-      _t('Same belt for everyone today.', 'La misma cinta para todos hoy.');
+  String get dailyRunHint => _t(
+    'Same parcels for everyone today.',
+    'Los mismos paquetes para todos hoy.',
+  );
   String dailyRunBest(int value) =>
       _t('Today’s best: $value', 'Tu mejor hoy: $value');
 
@@ -106,17 +108,17 @@ class Strings implements ReminderCopy {
   String get secondChance => _t('Extra life', 'Vida extra');
   String get slow => _t('Slow', 'Lento');
   String get tutorialTap => _t(
-    'Tap the container that matches the glowing object.',
-    'Toca el contenedor del mismo color que el objeto que brilla.',
+    'Tap anywhere to drop the parcel on the tower.',
+    'Toca la pantalla para soltar el paquete sobre la torre.',
   );
   String get tutorialPerfect => _t(
-    'Tip: sorting late, in the bright zone, scores a PERFECT.',
-    'Truco: si lo clasificas tarde, en la zona clara, haces un PERFECTO.',
+    'Tip: land it dead center for a PERFECT. Three in a row and it grows.',
+    'Truco: si cae justo en el centro haces un PERFECTO. Tres seguidos y el paquete crece.',
   );
   String get gotIt => _t('Got it', 'Entendido');
   String get perfect => _t('PERFECT', 'PERFECTO');
   String get fever => _t('FEVER!', '¡FIEBRE!');
-  String get dodged => _t('DODGED', 'ESQUIVADA');
+  String get dodged => _t('SAFE!', '¡INTACTO!');
   String get coinPlus => _t('+1 coin', '+1 moneda');
   String get feverOn => _t('Fever: double points', 'Fiebre: puntos dobles');
   String get slowOn => _t('Slow motion', 'Cámara lenta');
@@ -133,52 +135,52 @@ class Strings implements ReminderCopy {
     };
   }
 
-  String get splashNewColor => _t('NEW COLOR!', '¡NUEVO COLOR!');
-  String get splashNewBelt => _t('NEW BELT!', '¡NUEVA CINTA!');
-  String get splashWave => _t('TOGETHER!', '¡A LA VEZ!');
-  String get splashSwap => _t('SHUFFLE!', '¡INTERCAMBIO!');
-  String get swapTitle =>
-      _t('Containers swap places', 'Los contenedores cambian de sitio');
-  String get swapHint => _t(
-    'When two containers shake, they are about to trade places. Follow the color, not the spot.',
-    'Cuando dos contenedores tiemblan, van a cambiarse de sitio. Sigue el color, no la posición.',
+  String get grow => _t('BIGGER!', '¡MÁS GRANDE!');
+  String get broken => _t('BROKEN!', '¡ROTO!');
+  String get splashWind => _t('WATCH OUT!', '¡CUIDADO!');
+  String get windTitle => _t('Wind', 'Viento');
+  String get windHint => _t(
+    'Wind pushes falling parcels. The sock shows where and how hard.',
+    'El viento empuja los paquetes al caer. La manga te dice hacia dónde y con qué fuerza.',
   );
-  String get swapCue => _t('SWAP!', '¡CAMBIO!');
-  String beltCount(int count) => _t('$count belts', '$count cintas');
-  String waveCount(int count) =>
-      _t('Up to $count at once', 'Hasta $count a la vez');
-  String get newBeltHint => _t(
-    'Each belt has its own speed. Sort the object closest to the end first.',
-    'Cada cinta va a su velocidad. Clasifica primero el más cercano al final.',
+  String get splashSway => _t('HOLD ON!', '¡AGÁRRATE!');
+  String get swayTitle => _t('The tower sways', 'La torre se balancea');
+  String get swayHint => _t(
+    'Now the tower moves too. Drop when the two line up.',
+    'Ahora la torre también se mueve. Suelta cuando los dos coincidan.',
+  );
+  String floors(int count) => _t(
+    count == 1 ? '1 floor' : '$count floors',
+    count == 1 ? '1 planta' : '$count plantas',
   );
 
   String kindTitle(ObjectKind kind) {
     return switch (kind) {
-      ObjectKind.wild => _t('Wild object', 'Comodín'),
-      ObjectKind.bomb => _t('Bomb!', '¡Bomba!'),
-      ObjectKind.chameleon => _t('Chameleon', 'Camaleón'),
-      ObjectKind.coin => _t('Coin object', 'Objeto moneda'),
+      ObjectKind.golden => _t('Urgent mail', '¡Urgente!'),
+      ObjectKind.fragile => _t('Fragile!', '¡Frágil!'),
+      ObjectKind.heavy => _t('Heavy parcel', 'Paquete pesado'),
+      ObjectKind.coin => _t('Tip parcel', 'Paquete con propina'),
       ObjectKind.normal => '',
     };
   }
 
   String kindBody(ObjectKind kind) {
     return switch (kind) {
-      ObjectKind.wild => _t(
-        'Any container works, and it scores double.',
-        'Vale cualquier contenedor y puntúa doble.',
+      ObjectKind.golden => _t(
+        'A golden parcel. It scores double.',
+        'Un paquete dorado. Puntúa doble.',
       ),
-      ObjectKind.bomb => _t(
-        'Do not tap it. Let it leave the belt.',
-        'No la toques. Déjala salir de la cinta.',
+      ObjectKind.fragile => _t(
+        'Land it near the center or it breaks.',
+        'Déjalo caer cerca del centro o se rompe.',
       ),
-      ObjectKind.chameleon => _t(
-        'It changes color halfway down. The dot shows its next color.',
-        'Cambia de color a mitad de cinta. El punto te avisa del siguiente.',
+      ObjectKind.heavy => _t(
+        'It swings faster and drops faster.',
+        'Se balancea más rápido y cae más rápido.',
       ),
       ObjectKind.coin => _t(
-        'Sort it to keep the coin.',
-        'Clasifícalo y te quedas la moneda.',
+        'Stack it to keep the coin.',
+        'Apílalo y te quedas la moneda.',
       ),
       ObjectKind.normal => '',
     };
@@ -194,16 +196,16 @@ class Strings implements ReminderCopy {
     final List<String> parts = <String>[
       if (missed > 0)
         es
-            ? '$missed ${missed == 1 ? 'objeto llegó' : 'objetos llegaron'} al final'
-            : '$missed ${missed == 1 ? 'object' : 'objects'} reached the end',
+            ? '$missed ${missed == 1 ? 'paquete se cayó' : 'paquetes se cayeron'}'
+            : '$missed ${missed == 1 ? 'parcel' : 'parcels'} fell',
       if (wrong > 0)
         es
-            ? '$wrong ${wrong == 1 ? 'contenedor equivocado' : 'contenedores equivocados'}'
-            : '$wrong wrong ${wrong == 1 ? 'container' : 'containers'}',
+            ? '$wrong ${wrong == 1 ? 'buzón equivocado' : 'buzones equivocados'}'
+            : '$wrong wrong ${wrong == 1 ? 'mailbox' : 'mailboxes'}',
       if (bombs > 0)
         es
-            ? '$bombs ${bombs == 1 ? 'bomba tocada' : 'bombas tocadas'}'
-            : '$bombs ${bombs == 1 ? 'bomb' : 'bombs'} tapped',
+            ? '$bombs ${bombs == 1 ? 'frágil roto' : 'frágiles rotos'}'
+            : '$bombs fragile ${bombs == 1 ? 'parcel' : 'parcels'} broke',
     ];
     return _t('Lives lost: ', 'Vidas perdidas: ') + parts.join(' · ');
   }
@@ -253,18 +255,16 @@ class Strings implements ReminderCopy {
   String unlockAtLevel(int level) => _t('Level $level', 'Nivel $level');
   String get boosters => _t('Boosters', 'Potenciadores');
   String get themes => _t('Themes', 'Temas');
-  String get skins => _t('Object skins', 'Objetos');
-  String get containers => _t('Containers', 'Contenedores');
-  String get backgrounds => _t('Belts', 'Cintas');
+  String get skins => _t('Parcels', 'Paquetes');
+  String get containers => _t('Cranes', 'Grúas');
+  String get backgrounds => _t('Skies', 'Cielos');
   String youHave(int count) => _t('You have $count', 'Tienes $count');
   String get secondChanceDetail => _t(
     'Restores one life, once per round.',
     'Recupera una vida, una vez por ronda.',
   );
-  String get slowDetail => _t(
-    'Slows the belts for a few seconds.',
-    'Frena las cintas unos segundos.',
-  );
+  String get slowDetail =>
+      _t('Slows the crane for a few seconds.', 'Frena la grúa unos segundos.');
   String get store => _t('Store', 'Tienda de pago');
   String get storeOffers => _t('Special offers', 'Ofertas especiales');
   String get storeCoins => _t('Coin packs', 'Packs de monedas');
@@ -309,7 +309,7 @@ class Strings implements ReminderCopy {
       return cosmetic.detail;
     }
     return switch (cosmetic.id) {
-      CosmeticIds.themeInk => 'La noche original.',
+      CosmeticIds.themeInk => 'La oficina de noche, la de siempre.',
       CosmeticIds.themeTide => 'Un mar fresco.',
       CosmeticIds.themeEmber => 'Brasas cálidas.',
       CosmeticIds.themeNoir => 'Premio de nivel.',
@@ -317,25 +317,25 @@ class Strings implements ReminderCopy {
       CosmeticIds.themeSolar => 'Premio de nivel.',
       CosmeticIds.themeCandy => 'Un campo dulce y morado.',
       CosmeticIds.themeNeon => 'Noche con raíles que brillan.',
-      CosmeticIds.skinClassic => 'Bloques redondeados.',
-      CosmeticIds.skinRound => 'Objetos redondos.',
-      CosmeticIds.skinDiamond => 'Objetos en rombo.',
-      CosmeticIds.skinHexagon => 'Objetos de seis lados.',
-      CosmeticIds.skinStar => 'Objetos con forma de estrella.',
-      CosmeticIds.containerClassic => 'Los contenedores de siempre.',
-      CosmeticIds.containerSlim => 'Borde fino. El área de toque no cambia.',
-      CosmeticIds.backgroundInk => 'Una cinta tranquila.',
-      CosmeticIds.backgroundStripe => 'Rayas en los lados.',
-      CosmeticIds.backgroundDots => 'Una cinta de puntos.',
+      CosmeticIds.skinClassic => 'Sobres de toda la vida.',
+      CosmeticIds.skinRound => 'Cajas con cinta de embalar.',
+      CosmeticIds.skinDiamond => 'Postales con recuerdos.',
+      CosmeticIds.skinHexagon => 'Sellos de borde dentado.',
+      CosmeticIds.skinStar => 'Regalos con lazo.',
+      CosmeticIds.containerClassic => 'La grúa de siempre.',
+      CosmeticIds.containerSlim => 'Grúa ligera de raíl fino.',
+      CosmeticIds.backgroundInk => 'Un cielo tranquilo.',
+      CosmeticIds.backgroundStripe => 'Rayas en el cielo.',
+      CosmeticIds.backgroundDots => 'Un cielo de puntos.',
       CosmeticIds.themeForest => 'Premio de nivel. Bosque profundo.',
       CosmeticIds.themeAurora => 'Premio de nivel. Luces del norte.',
       CosmeticIds.themeRoyal => 'Premio de nivel. Azul marino y oro.',
       CosmeticIds.themeSakura => 'Rosa de cerezo.',
       CosmeticIds.themeGlacier => 'Azul hielo con raíles escarchados.',
-      CosmeticIds.themeVolcano => 'Cintas de basalto y raíles de lava.',
-      CosmeticIds.themeGalaxy => 'Una cinta entre las estrellas.',
+      CosmeticIds.themeVolcano => 'Basalto y raíles de lava.',
+      CosmeticIds.themeGalaxy => 'Una torre entre las estrellas.',
       CosmeticIds.themeMint => 'Menta fresca con raíles blancos.',
-      CosmeticIds.themeSunset => 'Atardecer naranja sobre las cintas.',
+      CosmeticIds.themeSunset => 'Atardecer naranja sobre la ciudad.',
       CosmeticIds.themeOcean => 'Azules de mar profundo.',
       CosmeticIds.themeMidnight => 'Casi negro, con raíles plateados.',
       CosmeticIds.themeCyber => 'Rejilla magenta y raíles cian.',
@@ -380,10 +380,10 @@ class Strings implements ReminderCopy {
 
   String achievementName(AchievementDefinition a) {
     return switch (a.id) {
-      'sorted' => _t('Sorting machine', 'Máquina clasificadora'),
+      'sorted' => _t('Skyscraper', 'Rascacielos'),
       'perfects' => _t('Perfectionist', 'Perfeccionista'),
       'fevers' => _t('On fire', 'En llamas'),
-      'bombs' => _t('Bomb squad', 'Artificiero'),
+      'bombs' => _t('Handle with care', 'Con mucho cuidado'),
       'rounds' => _t('Veteran', 'Veterano'),
       'missions' => _t('Mission control', 'Control de misiones'),
       'daily_runs' => _t('Daily regular', 'Fiel al reto'),
@@ -398,15 +398,15 @@ class Strings implements ReminderCopy {
 
   String achievementGoal(AchievementDefinition a, int n) {
     return switch (a.stat) {
-      LifetimeStat.sorted => _t('Sort $n objects', 'Clasifica $n objetos'),
-      LifetimeStat.perfects => _t('Make $n perfect sorts', 'Haz $n perfectos'),
+      LifetimeStat.sorted => _t('Stack $n parcels', 'Apila $n paquetes'),
+      LifetimeStat.perfects => _t('Make $n perfect drops', 'Haz $n perfectos'),
       LifetimeStat.fevers => _t(
         'Reach fever $n times',
         'Llega $n veces a la fiebre',
       ),
       LifetimeStat.bombsDodged => _t(
-        'Let $n bombs pass',
-        'Deja pasar $n bombas',
+        'Land $n fragile parcels',
+        'Apila $n paquetes frágiles',
       ),
       LifetimeStat.rounds => _t('Play $n rounds', 'Juega $n rondas'),
       LifetimeStat.missions => _t('Claim $n missions', 'Recoge $n misiones'),
@@ -436,14 +436,14 @@ class Strings implements ReminderCopy {
       return cosmetic.name;
     }
     return switch (cosmetic.id) {
-      CosmeticIds.skinRound => 'Redondos',
-      CosmeticIds.skinDiamond => 'Rombos',
-      CosmeticIds.skinHexagon => 'Hexágonos',
-      CosmeticIds.skinStar => 'Estrellas',
-      CosmeticIds.skinClassic => 'Clásicos',
-      CosmeticIds.containerClassic => 'Cubo abierto',
-      CosmeticIds.containerSlim => 'Cubo fino',
-      CosmeticIds.backgroundInk => 'Lisa',
+      CosmeticIds.skinRound => 'Paquetes',
+      CosmeticIds.skinDiamond => 'Postales',
+      CosmeticIds.skinHexagon => 'Sellos',
+      CosmeticIds.skinStar => 'Regalos',
+      CosmeticIds.skinClassic => 'Sobres',
+      CosmeticIds.containerClassic => 'Grúa clásica',
+      CosmeticIds.containerSlim => 'Grúa fina',
+      CosmeticIds.backgroundInk => 'Liso',
       CosmeticIds.backgroundStripe => 'Rayas',
       CosmeticIds.backgroundDots => 'Puntos',
       CosmeticIds.themeForest => 'Bosque',
@@ -463,15 +463,15 @@ class Strings implements ReminderCopy {
       CosmeticIds.themeTide => 'Marea',
       CosmeticIds.themeLagoon => 'Laguna',
       CosmeticIds.themeInk => 'Tinta',
-      CosmeticIds.titleRookie => 'Novato',
-      CosmeticIds.titleOperator => 'Operario',
-      CosmeticIds.titleForeman => 'Capataz',
-      CosmeticIds.titleChief => 'Jefe de planta',
-      CosmeticIds.titleSorter => 'Clasificador',
-      CosmeticIds.titleBeltLegend => 'Leyenda de la cinta',
+      CosmeticIds.titleRookie => 'Becario',
+      CosmeticIds.titleOperator => 'Cartero',
+      CosmeticIds.titleForeman => 'Jefe de reparto',
+      CosmeticIds.titleChief => 'Jefe de oficina',
+      CosmeticIds.titleSorter => 'Apilador',
+      CosmeticIds.titleBeltLegend => 'Leyenda de la torre',
       CosmeticIds.titlePerfectionist => 'Perfeccionista',
       CosmeticIds.titleFever => 'Pura fiebre',
-      CosmeticIds.titleDefuser => 'Artificiero',
+      CosmeticIds.titleDefuser => 'Manos de seda',
       CosmeticIds.titleVeteran => 'Veterano',
       CosmeticIds.titleDutiful => 'Cumplidor',
       CosmeticIds.titleDailyFan => 'Fiel al reto',
@@ -480,7 +480,7 @@ class Strings implements ReminderCopy {
       CosmeticIds.titleComboMaster => 'Maestro del combo',
       CosmeticIds.titleRecord => 'Récord viviente',
       CosmeticIds.titleTycoon => 'Magnate',
-      CosmeticIds.titleFan => 'Fan de la cinta',
+      CosmeticIds.titleFan => 'Fan del correo',
       CosmeticIds.titleNightOwl => 'Búho nocturno',
       CosmeticIds.titleBigBoss => 'Gran jefe',
       _ => cosmetic.name,
@@ -538,8 +538,8 @@ class Strings implements ReminderCopy {
     ),
     ReminderKind.comeBack1 => _t('One more round?', '¿Otra ronda?'),
     ReminderKind.comeBack3 => _t(
-      'The belts miss you',
-      'Las cintas te echan de menos',
+      'The mail is piling up',
+      'El correo se acumula',
     ),
     ReminderKind.comeBack7 => _t('Been a while!', '¡Cuánto tiempo!'),
   };
@@ -564,7 +564,7 @@ class Strings implements ReminderCopy {
                   'Your best is $bestScore. Can you beat it today?',
                   'Tu récord es $bestScore. ¿Lo superas hoy?',
                 )
-              : _t('The belt is waiting for you.', 'La cinta te espera.'),
+              : _t('Parcels are waiting for you.', 'Hay paquetes esperándote.'),
         ReminderKind.comeBack3 => _t(
           'Your daily reward is waiting. One quick round and done.',
           'Tu premio diario te espera. Una ronda rápida y listo.',
@@ -635,12 +635,10 @@ class Strings implements ReminderCopy {
     final int n = c.target;
     return switch (c.kind) {
       ChallengeKind.score => 'Consigue $n puntos',
-      ChallengeKind.combo => 'Haz un combo de $n',
+      ChallengeKind.combo => 'Apila $n seguidos sin que se caiga ninguno',
       ChallengeKind.cleanSorts =>
-        c.id == 'clean.10'
-            ? 'Clasifica 10 antes de fallar'
-            : 'Clasifica $n sin fallos',
-      ChallengeKind.objectsSorted => 'Clasifica $n objetos en una ronda',
+        c.id == 'clean.10' ? 'Apila 10 antes de fallar' : 'Apila $n sin fallos',
+      ChallengeKind.objectsSorted => 'Apila $n paquetes en una ronda',
       ChallengeKind.scoreWithin =>
         'Consigue $n puntos en ${(c.withinSeconds ?? 0).round()} segundos',
       ChallengeKind.scoreWithMistakes =>
@@ -648,16 +646,16 @@ class Strings implements ReminderCopy {
       ChallengeKind.gamesPlayed =>
         n == 1 ? 'Termina una ronda' : 'Termina $n rondas',
       ChallengeKind.perfectSorts => 'Haz $n perfectos en una ronda',
-      ChallengeKind.bombsDodged => 'Deja pasar $n bombas en una ronda',
+      ChallengeKind.bombsDodged => 'Apila $n frágiles en una ronda',
       ChallengeKind.fevers =>
         n == 1
             ? 'Llega a la fiebre'
             : 'Llega a la fiebre $n veces en una ronda',
       ChallengeKind.surviveSeconds =>
-        n <= 60
-            ? 'Llega a la segunda cinta'
-            : n <= 150
-            ? 'Llega al quinto color'
+        n % 60 != 0
+            ? 'Aguanta $n segundos en una ronda'
+            : n == 60
+            ? 'Aguanta 1 minuto en una ronda'
             : 'Aguanta ${n ~/ 60} minutos en una ronda',
     };
   }
@@ -667,28 +665,31 @@ class Strings implements ReminderCopy {
     final String color = m.color == null ? '' : colorName(m.color!);
     return switch (m.kind) {
       MissionKind.playRounds => _t('Play $n rounds', 'Juega $n rondas'),
-      MissionKind.sortTotal => _t('Sort $n objects', 'Clasifica $n objetos'),
+      MissionKind.sortTotal => _t('Stack $n parcels', 'Apila $n paquetes'),
       MissionKind.scoreBest => _t(
         'Score $n in one round',
         'Consigue $n puntos en una ronda',
       ),
       MissionKind.comboBest => _t('Reach a combo of $n', 'Haz un combo de $n'),
       MissionKind.perfectTotal => _t(
-        'Make $n perfect sorts',
+        'Make $n perfect drops',
         'Haz $n perfectos',
       ),
-      MissionKind.dodgeTotal => _t('Let $n bombs pass', 'Deja pasar $n bombas'),
+      MissionKind.dodgeTotal => _t(
+        'Land $n fragile parcels',
+        'Apila $n paquetes frágiles',
+      ),
       MissionKind.sortColorTotal => _t(
-        'Sort $n $color objects',
-        'Clasifica $n objetos de color $color',
+        'Stack $n $color parcels',
+        'Apila $n paquetes de color $color',
       ),
       MissionKind.surviveBest => _t(
         'Last $n seconds in one round',
         'Aguanta $n segundos en una ronda',
       ),
       MissionKind.coinsTotal => _t(
-        'Sort $n coin objects',
-        'Clasifica $n objetos moneda',
+        'Stack $n tip parcels',
+        'Apila $n paquetes con propina',
       ),
     };
   }

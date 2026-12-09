@@ -269,7 +269,7 @@ void main() {
       containerId: selected.selectedContainer,
       backgroundId: selected.selectedBackground,
     );
-    expect(look.objectShape, ObjectShape.diamond);
+    expect(look.objectShape, ObjectShape.postcard);
     expect(look.background, isNot(Presentation.classic.background));
 
     const RoundConfig config = RoundConfig(difficultySteps: <DifficultyStep>[]);

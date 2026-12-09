@@ -115,7 +115,10 @@ class AccountCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(Icons.emoji_events_rounded, color: PostPopColors.sun),
+                const Icon(
+                  Icons.emoji_events_rounded,
+                  color: PostPopColors.sun,
+                ),
                 const SizedBox(width: 8),
                 Expanded(child: Text(s.rankings, style: body)),
                 rankingsSwitch,

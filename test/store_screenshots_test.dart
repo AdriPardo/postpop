@@ -261,7 +261,7 @@ Future<void> _reach(
       game.update(0.02);
       final BeltObject? lead = game.round.lead;
       if (lead != null &&
-          lead.kind != ObjectKind.bomb &&
+          lead.kind != ObjectKind.fragile &&
           lead.position > 0.74) {
         game.pressContainer(pointer, lead.color);
         game.releasePointer(pointer);
@@ -290,7 +290,7 @@ void _fillBelts(PostPopPlayfield game) {
       color: colors[i],
       lane: i % 4,
       position: 0.18 + (i ~/ 4) * 0.38 + (i % 4) * 0.04,
-      kind: i == 3 ? ObjectKind.wild : ObjectKind.normal,
+      kind: i == 3 ? ObjectKind.golden : ObjectKind.normal,
     );
   }
   game.syncHud();

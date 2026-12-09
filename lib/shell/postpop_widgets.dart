@@ -181,7 +181,8 @@ class _FloatingShapes extends CustomPainter {
     final math.Random random = math.Random(7);
     final double t = animation.value;
     for (var i = 0; i < count; i++) {
-      final Color color = PostPopColors.sorting[i % PostPopColors.sorting.length];
+      final Color color =
+          PostPopColors.sorting[i % PostPopColors.sorting.length];
       final double baseX = random.nextDouble();
       final double baseY = random.nextDouble();
       final double radius = 10 + random.nextDouble() * 26;
