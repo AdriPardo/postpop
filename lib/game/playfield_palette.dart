@@ -58,7 +58,7 @@ abstract final class PlayfieldPalette {
 /// Cached paints. Callers must not mutate them.
 abstract final class PlayfieldPaints {
   static final Paint endMark = Paint()..color = const Color(0x66FFF8EC);
-  static final Paint miss = Paint()..color = const Color(0xCCFF5C7A);
+  static final Paint miss = Paint()..color = const Color(0x40FF5C7A);
   static final Paint leadRing = Paint()
     ..color = PlayfieldPalette.cream
     ..style = PaintingStyle.stroke

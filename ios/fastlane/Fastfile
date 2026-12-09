@@ -12,14 +12,16 @@ require_relative "asc_key"
 
 TEAM_ID = "2Q5F3SY9XM"
 BUNDLE_ID = "com.postpopapp.game"
-ASC_APP_ID = "6841817894"
-# "POSTPOP" alone is already used by another App Store app. Each locale needs
-# its own unique store name (30 characters max). The on-device name stays POSTPOP.
+# Apple ID of the POSTPOP app in App Store Connect. Set the ASC_APP_ID repo
+# variable once the app exists (docs/LANZAMIENTO.md).
+ASC_APP_ID = ENV["ASC_APP_ID"].to_s.empty? ? nil : ENV["ASC_APP_ID"]
+# Each locale needs a unique store name (30 characters max). The on-device
+# name stays POSTPOP.
 STORE_NAMES = {
-  "en-US" => "POSTPOP: One More Round",
-  "es-ES" => "POSTPOP: Otra ronda"
+  "en-US" => "POSTPOP: Parcel Tower",
+  "es-ES" => "POSTPOP: Torre de paquetes"
 }.freeze
-MARKETING_VERSION = "1.0.5"
+MARKETING_VERSION = "1.0.0"
 
 def repo_root
   candidate = File.expand_path("../..", __dir__)

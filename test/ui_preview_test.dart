@@ -50,7 +50,21 @@ void main() {
   };
   final String prefix = device == 'phone' ? lang : '${lang}_$device';
 
+  Future<void> loseRound(WidgetTester tester, PostPopPlayfield game) async {
+    for (var i = 0; i < 12 && !game.round.isGameOver; i++) {
+      final Finder gotIt = find.text(lang == 'es' ? 'Entendido' : 'Got it');
+      if (gotIt.evaluate().isNotEmpty) {
+        await tester.tap(gotIt.first);
+        await tester.pump();
+      }
+      game.round.tick(3);
+      game.round.landAt(0.9);
+    }
+    game.syncHud();
+  }
+
   Future<void> fonts(WidgetTester tester) async {
+    PostPopPlayfield.fontFamily = 'Roboto';
     final String root = Platform.environment['FLUTTER_ROOT']!;
     final String base = '$root/bin/cache/artifacts/material_fonts';
     await tester.runAsync(() async {
@@ -345,9 +359,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 70);
-    for (var i = 0; i < 3; i++) {
-      game.round.landAt(0.9);
-    }
+    await loseRound(tester, game);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     await shot(tester, '05_results');
@@ -366,9 +378,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 70);
-    for (var i = 0; i < 3; i++) {
-      game.round.landAt(0.9);
-    }
+    await loseRound(tester, game);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1500));
     await shot(tester, '22_continue_offer');
@@ -552,9 +562,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 25);
-    for (var i = 0; i < 3; i++) {
-      game.round.landAt(0.9);
-    }
+    await loseRound(tester, game);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     await shot(tester, '19_league_invite');

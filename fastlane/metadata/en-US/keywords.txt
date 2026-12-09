@@ -1,1 +1,1 @@
-puzzle,casual,color,sorting,reflex,offline,arcade,bins,conveyor,tap,free
+stack,tower,parcel,mail,casual,reflex,arcade,offline,build,crane,drop

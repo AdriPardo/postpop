@@ -198,9 +198,9 @@ class SplashPainter extends CustomPainter {
   /// Five parcels drop in, one after another, into a little tower.
   void _paintRibbons(Canvas canvas, Offset c, double u, double weave) {
     final double h = u * 0.085;
-    final double bottom = c.dy + h * 2.5;
+    final double bottom = c.dy - u * 0.1;
     for (var i = 0; i < ObjectColor.values.length; i++) {
-      final double start = i / ObjectColor.values.length;
+      final double start = i / ObjectColor.values.length * 0.74;
       final double k = _seg(weave, start, start + 0.26);
       if (k <= 0) {
         continue;

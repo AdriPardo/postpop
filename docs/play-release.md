@@ -86,7 +86,7 @@ Create the app with package name `com.postpopapp.game` if it does not exist yet.
 
 Paste the privacy policy URL. Supply does not send it:
 
-`https://postpop-app-5wa.pages.dev/privacy/`
+`https://postpop-game.pages.dev/privacy/`
 
 ## Listing text
 

@@ -2,13 +2,13 @@
 
 GitHub Actions archives POSTPOP and uploads it to TestFlight. Release signing is manual. CI imports one Apple Distribution certificate from secrets and downloads or creates the App Store profile with the App Store Connect API key. It does not create Apple Development certificates.
 
-The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest` with Flutter **3.50.1**, on every push to `master` and when someone starts it by hand.
+The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest` with Flutter **3.50.1**, on every push to `main` and when someone starts it by hand.
 
 | Constant | Value |
 |---|---|
 | Bundle id | `com.postpopapp.game` |
 | Team ID | `2Q5F3SY9XM` |
-| App Store Connect app Apple ID | `6841817894` |
+| App Store Connect app Apple ID | create the app first, then set it as the `ASC_APP_ID` repo variable |
 | Signing | Manual on CI. One Apple Distribution certificate plus the App Store profile `POSTPOP App Store`. The Xcode project stays Automatic for a local Mac |
 
 The marketing version stays the version in `pubspec.yaml` (`1.0.5`). The build number is the greater of the latest TestFlight build plus one and the GitHub Actions run number, so a re-run cannot reuse a build that is already on TestFlight.
@@ -44,7 +44,7 @@ Two more secrets, created once. Do not commit either value.
 
 ## Before the first green run
 
-1. In App Store Connect, confirm app `6841817894` uses the bundle id `com.postpopapp.game`.
+1. In App Store Connect, create the app POSTPOP with the bundle id `com.postpopapp.game`.
 2. In Certificates, Identifiers & Profiles, the explicit App ID `com.postpopapp.game` must exist for team `2Q5F3SY9XM`. The first archive creates the distribution profile if the identifier is already there.
 3. App Store Connect → Business → Agreements, Tax, and Banking: the Paid Applications agreement is active. TestFlight refuses uploads without it, including for a free app.
 4. Accept any pending Apple Developer Program license on the account. A pending license makes `xcodebuild` stop.
@@ -81,7 +81,7 @@ The Xcode project on a local Mac stays on automatic signing. CI switches the Rel
 
 ## Trigger
 
-- Push to `master`.
+- Push to `main`.
 - Actions → **iOS TestFlight** → **Run workflow**.
 
 A run that is already archiving is left alone. A second run waits, then picks a higher build number.
@@ -112,14 +112,14 @@ The listing lives in `fastlane/metadata` (Spanish `es-ES` is the copy to treat a
 | Price | Free, set by hand in App Store Connect. The lane does not send a price or a country list |
 | Screenshots | `fastlane/screenshots/<locale>/`, 6.9-inch iPhone 1320×2868 (`iphone69_*`) and 13-inch iPad 2064×2752 (`ipad13_*`) |
 
-The store name is not the bare word POSTPOP. Apple rejected that name because another app already uses it. The name on the home screen stays POSTPOP.
+The store name is "POSTPOP: Torre de paquetes" / "POSTPOP: Parcel Tower", so it does not clash with another app called PostPop. The name on the home screen stays POSTPOP.
 
-The six shots are the menu, a late round on four belts, a new-color splash, achievements, the coin shop with the daily deal, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
+The six shots are the menu, a tall tower late in a round, the wind warning, achievements, the coin shop with the daily deal, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
 
-Privacy and support are live. Do not use `postpop-app.pages.dev` without the `-5wa` suffix; that host belongs to someone else.
+Privacy and support pages are not online yet. Publish `docs/privacy/` and `docs/support/` as a Cloudflare Pages project named `postpop-game` (see `docs/LANZAMIENTO.md`). If Cloudflare gives a different host, change it in these files and in `.github/workflows/ios-metadata.yml`.
 
-- Privacy: `https://postpop-app-5wa.pages.dev/privacy/`
-- Support: `https://postpop-app-5wa.pages.dev/support/`
+- Privacy: `https://postpop-game.pages.dev/privacy/`
+- Support: `https://postpop-game.pages.dev/support/`
 
 Those URLs are in `privacy_url.txt` and `support_url.txt` for `es-ES` and `en-US`. There is no marketing URL. The upload lane still requires the workflow inputs and rejects a placeholder host. Pass the same two URLs when you start **iOS metadata**.
 
@@ -130,11 +130,11 @@ The metadata lane does not upload review contact or review notes. Apple rejects 
 ```text
 No demo account is required. POSTPOP is an offline portrait game. There is no login, no ads, and no in-app purchase in this version.
 
-How to review: open the app, tap Play, and tap the bin that matches the color of the object at the front of the conveyor. A wrong tap or an object that reaches the end costs a life. Pause freezes the belt. Coins buy cosmetic looks only; they do not change the rules.
+How to review: open the app, tap Play, and tap the screen to drop the swinging parcel onto the tower. The part that hangs over the edge falls off. A parcel that misses the tower costs a life. Pause freezes the crane. Coins buy cosmetic looks only; they do not change the rules.
 
 No se necesita una cuenta de demostración. POSTPOP es un juego vertical sin conexión. Esta versión no tiene inicio de sesión, anuncios ni compras dentro de la app.
 
-Para revisar: abre la app, toca Jugar y toca el cubo del mismo color que el objeto de delante. Un error o un objeto que llega al final cuesta una vida. Pausa congela la cinta. Las monedas solo compran estilos.
+Para revisar: abre la app, toca Jugar y toca la pantalla para soltar el paquete que cuelga de la grúa sobre la torre. Lo que sobresale se cae. Un paquete que no toca la torre cuesta una vida. Pausa congela la grúa. Las monedas solo compran estilos.
 ```
 
 Regenerate screenshots from the repo root:
@@ -153,8 +153,8 @@ Inputs:
 
 Inputs are prefilled, so Run workflow is enough:
 
-- `privacy_policy_url` — `https://postpop-app-5wa.pages.dev/privacy/`
-- `support_url` — `https://postpop-app-5wa.pages.dev/support/`
+- `privacy_policy_url` — `https://postpop-game.pages.dev/privacy/`
+- `support_url` — `https://postpop-game.pages.dev/support/`
 
 Same three API secrets as TestFlight. The key still needs the **Admin** role.
 
@@ -179,7 +179,7 @@ Already done in the project:
 - Age rating answers are all “none” (4+)
 - Screenshots and listing copy for es-ES and en-US
 - Automatic signing for team `2Q5F3SY9XM`
-- Bundle id `com.postpopapp.game`, App Store Connect app `6841817894`
+- Bundle id `com.postpopapp.game`
 
 Still yours:
 

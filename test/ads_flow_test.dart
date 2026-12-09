@@ -9,7 +9,6 @@ import 'package:postpop/services/analytics.dart';
 import 'package:postpop/services/postpop_services.dart';
 import 'package:postpop/shell/postpop_app.dart';
 
-
 void main() {
   Future<(PostPopServices, LocalAdGateway, PostPopPlayfield)> startRound(
     WidgetTester tester, {

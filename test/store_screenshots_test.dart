@@ -262,6 +262,7 @@ Future<void> _loadRoboto(WidgetTester tester) async {
     throw StateError('FLUTTER_ROOT is required to render store screenshots');
   }
   final Directory fonts = Directory('$root/bin/cache/artifacts/material_fonts');
+  PostPopPlayfield.fontFamily = 'Roboto';
   await tester.runAsync(() async {
     for (final String name in <String>[
       'Roboto-Regular.ttf',

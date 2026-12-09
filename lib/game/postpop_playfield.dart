@@ -55,14 +55,14 @@ class StackLayout {
   final double parcelHeight;
 
   double get left => (width - unit) / 2;
-  double get railY => height * 0.09;
-  double get hangY => height * 0.27;
+  double get railY => height * 0.13;
+  double get hangY => height * 0.3;
 
   /// Top of the dock before the camera scrolls.
   double get dockTop => height * 0.86;
 
   /// Highest the top of the tower may stand before the camera scrolls up.
-  double get towerTopLimit => height * 0.56;
+  double get towerTopLimit => height * 0.6;
 
   double xOf(double fraction) => left + fraction * unit;
 
@@ -79,6 +79,10 @@ class StackLayout {
 /// Drawing and the tap live here. Score, lives, and the tower live on
 /// [round]. A long frame is clamped so one hitch cannot skip a landing.
 class PostPopPlayfield extends FlameGame with TapCallbacks {
+  /// Font for texts painted on the canvas. Null uses the platform font;
+  /// screen previews set a bundled one.
+  static String? fontFamily;
+
   PostPopPlayfield({
     Round? round,
     Presentation? presentation,
@@ -788,8 +792,9 @@ class _Sky extends Component with HasGameReference<PostPopPlayfield> {
         () => TextPainter(
           text: TextSpan(
             text: '$floor',
-            style: const TextStyle(
-              color: Color(0x88FFFFFF),
+            style: TextStyle(
+              fontFamily: PostPopPlayfield.fontFamily,
+              color: const Color(0x88FFFFFF),
               fontSize: 13,
               fontWeight: FontWeight.w800,
             ),
@@ -1254,6 +1259,7 @@ class _FloatingText extends Component with _Transient {
          text: TextSpan(
            text: text,
            style: TextStyle(
+             fontFamily: PostPopPlayfield.fontFamily,
              color: color,
              fontSize: size,
              fontWeight: FontWeight.w900,

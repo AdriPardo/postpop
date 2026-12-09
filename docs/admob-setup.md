@@ -1,17 +1,17 @@
 # Anuncios con AdMob: qué hay que crear
 
-Los IDs reales de AdMob ya están configurados (cuenta
-`ca-app-pub-1413290666024098`). En las builds de **release** el juego carga
-esos bloques. En **debug** y **profile** sigue usando los IDs de prueba de
-Google, para que el desarrollo no sirva anuncios reales.
+Los IDs reales de AdMob **aún no están puestos**. Mientras
+`AdConfig.unitsReady` sea `false` (`lib/core/ad_config.dart`), las builds de
+**release** no muestran anuncios y la app no pide permiso de anuncios. En
+**debug** y **profile** se usan los IDs de prueba de Google.
 
-Las apps de AdMob **aún no están vinculadas** a las fichas de las tiendas.
-Cuando POSTPOP esté publicado, vincúlalas en AdMob para que termine la revisión
-de AdMob. Antes de probar una build de release en un dispositivo, regístralo
-como dispositivo de prueba (AdMob → Configuración → Dispositivos de prueba).
-
-Queda por hacer lo de abajo antes de publicar con anuncios de verdad: vincular
-las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
+Para activarlos: crea en AdMob dos apps (iOS `com.postpopapp.game` y Android
+`com.postpopapp.game`) y en cada una tres bloques (recompensado "vida más",
+recompensado "doblar monedas" e intersticial). Pega los IDs de los bloques en
+`lib/core/ad_config.dart` y los IDs de las apps (`ca-app-pub-…~…`) en
+`ios/Runner/Info.plist` (`GADApplicationIdentifier`) y
+`android/app/src/main/AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`).
+Ahora mismo esos dos sitios tienen los IDs de muestra de Google.
 
 ## Qué hace el juego
 
@@ -45,16 +45,9 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-La cuenta y las dos apps (iOS y Android), con sus bloques intersticial y de
-recompensa, ya están creadas. IDs en el código:
-
-- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
-  `ca-app-pub-1413290666024098~8478918836`
-- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
-  `ca-app-pub-1413290666024098~5321051267`
-- Bloques (solo en release), en `lib/core/ad_config.dart`:
-  intersticial iOS `…/3226592159`, recompensa iOS `…/4419420174`,
-  intersticial Android `…/1701757490`, recompensa Android `…/2550758558`.
+Usa la misma cuenta de AdMob que Tangle. Crea dos apps nuevas (iOS y Android,
+`com.postpopapp.game`) con un bloque intersticial y uno de recompensa cada una,
+y pega los IDs donde dice el principio de esta guía.
 
 Pendiente:
 
@@ -71,7 +64,7 @@ Pendiente:
 
 1. **RGPD (Reglamento europeo)**: crea un mensaje, añade las dos apps, idiomas
    español e inglés, enlace a la política:
-   <https://postpop-app-5wa.pages.dev/privacy/> y publícalo.
+   <https://postpop-game.pages.dev/privacy/> y publícalo.
 2. **Mensaje de explicación de IDFA (iOS)**: créalo y publícalo. Es la pantalla
    que Google enseña antes del aviso de Apple; mejora el porcentaje de "Permitir".
    Si no lo creas, el juego lanza igualmente el aviso de Apple.
@@ -80,7 +73,7 @@ Pendiente:
 
 AdMob te da una línea tipo
 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
-`https://postpop-app-5wa.pages.dev/app-ads.txt` (la web de desarrollador de las
+`https://postpop-game.pages.dev/app-ads.txt` (la web de desarrollador de las
 fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
 
 ## 5. App Store Connect
