@@ -70,12 +70,12 @@ void main() {
       expect(find.text('Play'), findsOneWidget);
 
       await openRoute(tester, 'Achievements');
-      expect(find.text('Sorting machine'), findsOneWidget);
+      expect(find.text('Skyscraper'), findsOneWidget);
       await tester.tap(find.text('Round challenges'));
       await tester.pumpAndSettle();
-      expect(find.text('Reach 2000 points'), findsOneWidget);
+      expect(find.text('Reach 1000 points'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Reach a combo of 100'),
+        find.text('Stack 60 in a row without a drop'),
         400,
         scrollable: find
             .descendant(
@@ -84,9 +84,9 @@ void main() {
             )
             .first,
       );
-      expect(find.text('Reach a combo of 100'), findsOneWidget);
+      expect(find.text('Stack 60 in a row without a drop'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Sort 100 objects in one round'),
+        find.text('Stack 100 parcels in one round'),
         400,
         scrollable: find
             .descendant(
@@ -95,7 +95,7 @@ void main() {
             )
             .first,
       );
-      expect(find.text('Sort 100 objects in one round'), findsOneWidget);
+      expect(find.text('Stack 100 parcels in one round'), findsOneWidget);
       await goBack(tester);
 
       await openRoute(tester, 'Shop');
@@ -131,7 +131,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       // First round: the tutorial notice shows and can be dismissed.
-      expect(find.textContaining('glowing object'), findsOneWidget);
+      expect(find.textContaining('drop the parcel'), findsOneWidget);
       expect(find.text('Best 0'), findsOneWidget);
       final PostPopPlayfield game = tester
           .widget<GameWidget<PostPopPlayfield>>(
@@ -139,17 +139,17 @@ void main() {
           )
           .game!;
       expect(game.guide, isTrue);
-      expect(game.round.lead?.color, ObjectColor.red);
+      expect(game.round.hanging, isNotNull);
 
       await tester.tap(find.text('Got it'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.textContaining('glowing object'), findsNothing);
+      expect(find.textContaining('drop the parcel'), findsNothing);
 
       await tester.tap(find.bySemanticsLabel('Pause'));
       await tester.pump();
       expect(find.text('Resume'), findsOneWidget);
-      expect(find.text('The belt is frozen.'), findsOneWidget);
+      expect(find.text('The crane is stopped.'), findsOneWidget);
 
       await tester.tap(find.text('Resume'));
       await tester.pump();
@@ -174,15 +174,13 @@ void main() {
           find.byType(GameWidget<PostPopPlayfield>),
         )
         .game!;
-    game.round.objects.clear();
     for (var i = 0; i < 6; i++) {
-      game.round.spawn(color: ObjectColor.blue, position: 0.3);
-      game.pressContainer(100 + i, ObjectColor.blue);
+      game.round.landAt(0, color: ObjectColor.blue);
     }
     for (var i = 0; i < 3; i++) {
-      game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(200 + i, ObjectColor.blue);
+      game.round.landAt(0.9);
     }
+    game.syncHud();
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
 

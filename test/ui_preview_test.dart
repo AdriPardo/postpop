@@ -12,8 +12,6 @@ import 'package:postpop/online/online_models.dart';
 import 'package:postpop/online/online_service.dart';
 import 'package:postpop/progression/player_progress.dart';
 import 'package:postpop/progression/player_save.dart';
-import 'package:postpop/rules/belt_object.dart';
-import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/services/ad_gateway.dart';
 import 'package:postpop/services/analytics.dart';
 import 'package:postpop/services/catalog.dart';
@@ -23,6 +21,8 @@ import 'package:postpop/services/postpop_services.dart';
 import 'package:postpop/shell/postpop_app.dart';
 import 'package:postpop/shell/postpop_theme.dart';
 import 'package:postpop/shell/postpop_widgets.dart';
+
+import 'support/autodrop.dart';
 
 import 'online_test.dart' show FakeOnline;
 import 'purchases_test.dart' show FakeStore;
@@ -132,23 +132,6 @@ void main() {
           find.byType(GameWidget<PostPopPlayfield>),
         )
         .game!;
-  }
-
-  /// Plays the round forward perfectly without rendering, sorting each lead
-  /// object late (in the perfect zone) and letting bombs pass.
-  void autoplay(PostPopPlayfield game, double seconds) {
-    var pointer = 1000;
-    for (double t = 0; t < seconds; t += 0.02) {
-      game.update(0.02);
-      final BeltObject? lead = game.round.lead;
-      if (lead != null &&
-          lead.kind != ObjectKind.fragile &&
-          lead.position > 0.74) {
-        game.pressContainer(pointer, lead.color);
-        game.releasePointer(pointer);
-        pointer += 1;
-      }
-    }
   }
 
   const PlayerSave veteran = PlayerSave(
@@ -325,7 +308,7 @@ void main() {
     await shot(tester, '02_tutorial');
   });
 
-  testWidgets('late round with more belts and colors', (tester) async {
+  testWidgets('late round with special parcels, wind and sway', (tester) async {
     if (!on) return;
     await fonts(tester);
     await boot(tester, save: veteran);
@@ -347,25 +330,10 @@ void main() {
       await shot(tester, name);
     }
 
-    await reach(35.1, '03_new_color');
-    await reach(48, '04_two_belts');
-    await reach(110.1, '10_three_belts');
-    await reach(200, '11_four_belts');
-    while (!game.round.swapsActive) {
-      autoplay(game, 0.05);
-      game.round.lives = 3;
-    }
-    for (var i = 0; i < 14; i++) {
-      await tester.pump(const Duration(milliseconds: 30));
-    }
-    await shot(tester, '12_swap_unlock');
-    // Play until two containers are warned, well into the warning.
-    while (game.round.pendingSwap == null || game.round.swapWarningLeft > 1.2) {
-      autoplay(game, 0.05);
-      game.round.lives = 3;
-    }
-    await tester.pump(const Duration(milliseconds: 30));
-    await shot(tester, '12_swap_warning');
+    await reach(14.6, '03_tip_parcel');
+    await reach(30.6, '04_golden');
+    await reach(51, '10_wind');
+    await reach(140, '11_sway_tower');
   });
 
   testWidgets('results', (tester) async {
@@ -378,9 +346,7 @@ void main() {
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 70);
     for (var i = 0; i < 3; i++) {
-      game.round.objects.clear();
-      game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      game.round.landAt(0.9);
     }
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
@@ -401,9 +367,7 @@ void main() {
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 70);
     for (var i = 0; i < 3; i++) {
-      game.round.objects.clear();
-      game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      game.round.landAt(0.9);
     }
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1500));
@@ -589,9 +553,7 @@ void main() {
     final PostPopPlayfield game = playfield(tester);
     autoplay(game, 25);
     for (var i = 0; i < 3; i++) {
-      game.round.objects.clear();
-      game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      game.round.landAt(0.9);
     }
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));

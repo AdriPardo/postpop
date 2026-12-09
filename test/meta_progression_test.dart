@@ -13,13 +13,9 @@ import 'package:postpop/rules/round_config.dart';
 import 'package:postpop/shell/strings.dart';
 
 Round sortedRound(int count) {
-  final Round round = Round(
-    config: const RoundConfig(beltSpeed: 0.2, spawnInterval: 60),
-  )..begin();
-  round.objects.clear();
+  final Round round = Round(config: const RoundConfig())..begin();
   for (var i = 0; i < count; i++) {
-    round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.red);
+    round.landAt(0, color: ObjectColor.red);
   }
   return round;
 }
@@ -88,11 +84,11 @@ void main() {
       );
       progress.replaceSave(
         progress.save.copyWith(
-          stats: <String, int>{LifetimeStat.sorted.name: 995},
+          stats: <String, int>{LifetimeStat.sorted.name: 295},
         ),
       );
       final RoundSettlement done = progress.finish(sortedRound(10));
-      expect(progress.save.stats[LifetimeStat.sorted.name], 1005);
+      expect(progress.save.stats[LifetimeStat.sorted.name], 305);
       expect(
         progress.save.stats[LifetimeStat.coinsEarned.name],
         greaterThan(0),
@@ -103,7 +99,7 @@ void main() {
 
     test('tiers are claimed one at a time and grant titles', () {
       final PlayerSave save = const PlayerSave.initial().copyWith(
-        stats: <String, int>{LifetimeStat.sorted.name: 25000},
+        stats: <String, int>{LifetimeStat.sorted.name: 8000},
       );
       AchievementClaim claim = claimAchievementTier(save, 'sorted');
       expect(claim.tier, 1);

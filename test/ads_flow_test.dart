@@ -9,7 +9,6 @@ import 'package:postpop/services/analytics.dart';
 import 'package:postpop/services/postpop_services.dart';
 import 'package:postpop/shell/postpop_app.dart';
 
-int _pointer = 1000;
 
 void main() {
   Future<(PostPopServices, LocalAdGateway, PostPopPlayfield)> startRound(
@@ -50,14 +49,11 @@ void main() {
   }
 
   Future<void> lose(WidgetTester tester, PostPopPlayfield game) async {
-    game.round.objects.clear();
     for (var i = 0; i < 4; i++) {
-      game.round.spawn(color: ObjectColor.blue, position: 0.3);
-      game.pressContainer(_pointer++, ObjectColor.blue);
+      game.round.landAt(0, color: ObjectColor.blue);
     }
     for (var i = 0; i < 10 && !game.round.isGameOver; i++) {
-      game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(_pointer++, ObjectColor.blue);
+      game.round.landAt(0.9);
     }
     expect(game.round.isGameOver, isTrue);
     game.syncHud();
@@ -68,8 +64,14 @@ void main() {
   testWidgets('a rewarded video continues the round once, after 3-2-1', (
     tester,
   ) async {
-    final (PostPopServices services, LocalAdGateway ads, PostPopPlayfield game) =
-        await startRound(tester, rewarded: true);
+    final (
+      PostPopServices services,
+      LocalAdGateway ads,
+      PostPopPlayfield game,
+    ) = await startRound(
+      tester,
+      rewarded: true,
+    );
     await lose(tester, game);
 
     // The offer comes before the results, and nothing is settled yet.
@@ -113,8 +115,14 @@ void main() {
   testWidgets('saying no settles the round; the break may show one ad', (
     tester,
   ) async {
-    final (PostPopServices services, LocalAdGateway ads, PostPopPlayfield game) =
-        await startRound(tester, rewarded: true);
+    final (
+      PostPopServices services,
+      LocalAdGateway ads,
+      PostPopPlayfield game,
+    ) = await startRound(
+      tester,
+      rewarded: true,
+    );
     await lose(tester, game);
     await tester.tap(find.text('No, thanks'));
     await tester.pump();

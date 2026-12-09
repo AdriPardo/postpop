@@ -78,7 +78,9 @@ void main() {
   test(
     'corrupt primary falls back to the backup and does not replace it',
     () async {
-      final Directory dir = await Directory.systemTemp.createTemp('postpop_bak');
+      final Directory dir = await Directory.systemTemp.createTemp(
+        'postpop_bak',
+      );
       addTearDown(() => dir.delete(recursive: true));
       final SaveRepository repository = SaveRepository(FileSaveStore(dir));
       await repository.save(
@@ -104,7 +106,9 @@ void main() {
   test(
     'corrupt primary with no backup keeps defaults and the bad file',
     () async {
-      final Directory dir = await Directory.systemTemp.createTemp('postpop_bad');
+      final Directory dir = await Directory.systemTemp.createTemp(
+        'postpop_bad',
+      );
       addTearDown(() => dir.delete(recursive: true));
       final File primary = File('${dir.path}/player_save.json');
       await primary.writeAsString('CORRUPT');
@@ -132,26 +136,19 @@ void main() {
   test('a finished round pays coins once and a challenge pays once', () {
     final PlayerProgress progress = PlayerProgress();
     final Round round = Round(
-      config: const RoundConfig(
-        spawnInterval: 30,
-        difficultySteps: <DifficultyStep>[],
-      ),
-    );
+      config: const RoundConfig(difficultySteps: <DifficultyStep>[]),
+    )..begin();
     for (var i = 0; i < 5; i++) {
-      round.spawn(color: ObjectColor.red, position: 0.2);
-      round.classify(ObjectColor.red);
+      round.landAt(0.03, color: ObjectColor.red);
     }
     expect(round.score, 60);
     // Round challenges are hard now: a 60-point start completes none.
     expect(progress.observe(round), isEmpty);
     expect(progress.save.coins, 0);
 
-    round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
-    round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
-    round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    round.landAt(0.9);
+    round.landAt(0.9);
+    round.landAt(0.9);
     expect(round.isGameOver, isTrue);
 
     final RoundSettlement settlement = progress.finish(round);
@@ -189,19 +186,19 @@ void main() {
         isTrue,
       );
       expect(
-        challengeMet(challengeById('combo.25')!, result, totalGames: 0),
+        challengeMet(challengeById('combo.15')!, result, totalGames: 0),
         isTrue,
       );
       expect(
-        challengeMet(challengeById('clean.30')!, result, totalGames: 0),
+        challengeMet(challengeById('clean.25')!, result, totalGames: 0),
         isTrue,
       );
       expect(
-        challengeMet(challengeById('objects.100')!, result, totalGames: 0),
+        challengeMet(challengeById('stacked.100')!, result, totalGames: 0),
         isTrue,
       );
       expect(
-        challengeMet(challengeById('timed.3000')!, result, totalGames: 0),
+        challengeMet(challengeById('within.1500.60')!, result, totalGames: 0),
         isTrue,
       );
       expect(
@@ -273,12 +270,11 @@ void main() {
     expect(look.background, isNot(Presentation.classic.background));
 
     const RoundConfig config = RoundConfig(difficultySteps: <DifficultyStep>[]);
-    final Round round = Round(config: config);
-    round.spawn(color: ObjectColor.red, position: 0.4);
-    round.classify(ObjectColor.red);
+    final Round round = Round(config: config)..begin();
+    round.landAt(0.1, color: ObjectColor.red);
     expect(round.score, config.pointsPerCorrect);
     expect(round.lives, config.startingLives);
-    expect(round.beltSpeed, config.beltSpeed);
+    expect(round.swingRate, config.swingSpeed);
 
     expect(
       buyCosmetic(const PlayerSave.initial(), CosmeticIds.themeTide).denial,
@@ -292,15 +288,12 @@ void main() {
 
   test('second chance restores one life once and slow motion wears off', () {
     const RoundConfig config = RoundConfig(
-      beltSpeed: 1,
-      spawnInterval: 30,
       difficultySteps: <DifficultyStep>[],
       slowMotionFactor: 0.5,
       slowMotionSeconds: 1,
       speedGrowth: 0,
-      gapGrowth: 0,
     );
-    final Round round = Round(config: config);
+    final Round round = Round(config: config)..begin();
     PlayerSave save = const PlayerSave.initial().copyWith(
       secondChanceCharges: 2,
       slowMotionCharges: 1,
@@ -309,8 +302,7 @@ void main() {
     const SlowMotionBooster slow = SlowMotionBooster();
     expect(chance.canUse(round, save), isFalse);
 
-    round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    round.landAt(0.9);
     expect(round.lives, 2);
     save = chance.use(round, save)!;
     expect(round.lives, 3);
@@ -318,17 +310,15 @@ void main() {
     expect(save.secondChanceCharges, 1);
     expect(chance.use(round, save), isNull);
 
-    round.spawn(color: ObjectColor.red, position: 0);
+    final double normal = round.swingRate;
     expect(slow.use(round, save), isNotNull);
     round.tick(0.4);
-    expect(round.beltSpeed, 0.5);
-    expect(round.spawnInterval, 30);
-    expect(round.objects.last.position, closeTo(0.2, 0.000001));
+    expect(round.swingRate, closeTo(normal * 0.5, 1e-9));
     round.tick(0.4);
     expect(round.elapsed, closeTo(0.8, 0.000001));
-    expect(round.beltSpeed, 0.5);
+    expect(round.swingRate, closeTo(normal * 0.5, 1e-9));
     round.tick(0.4);
-    expect(round.beltSpeed, 1);
+    expect(round.swingRate, closeTo(normal, 1e-9));
     expect(round.score, 0);
     expect(round.lives, 3);
   });

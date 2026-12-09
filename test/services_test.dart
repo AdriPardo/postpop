@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postpop/progression/player_progress.dart';
 import 'package:postpop/rules/difficulty.dart';
-import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/rules/round.dart';
 import 'package:postpop/rules/round_config.dart';
 import 'package:postpop/rules/round_result.dart';
@@ -15,17 +14,12 @@ import 'package:postpop/services/rewards.dart';
 import 'package:postpop/services/postpop_services.dart';
 
 void main() {
-  const RoundConfig quiet = RoundConfig(
-    beltSpeed: 1,
-    spawnInterval: 30,
-    difficultySteps: <DifficultyStep>[],
-  );
+  const RoundConfig quiet = RoundConfig(difficultySteps: <DifficultyStep>[]);
 
   Round endedRound() {
-    final Round round = Round(config: quiet);
+    final Round round = Round(config: quiet)..begin();
     for (var i = 0; i < 3; i++) {
-      round.spawn(color: ObjectColor.red, position: 0.2);
-      round.classify(ObjectColor.blue);
+      round.landAt(0.9);
     }
     return round;
   }

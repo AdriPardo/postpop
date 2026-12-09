@@ -47,7 +47,7 @@ void main() {
     const RoundConfig config = RoundConfig();
     expect(config.pointsPerCorrect, 10);
     expect(config.startingLives, 3);
-    expect(config.beltSpeed, greaterThan(0));
-    expect(config.spawnInterval, greaterThan(0));
+    expect(config.swingSpeed, greaterThan(0));
+    expect(config.startWidth, greaterThan(config.minWidth));
   });
 }

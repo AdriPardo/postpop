@@ -24,13 +24,17 @@ export interface RunReport {
 
 export const LIMITS = {
   /**
-   * Most points one sort can give: (10 base + 5 perfect) x2 wild x4 combo
-   * x2 fever.
+   * Most points one stacked parcel can give: (10 base + 10 perfect) x2
+   * golden x4 combo x2 fever.
    */
-  maxPointsPerSort: 240,
-  dodgePoints: 5,
-  /** Sorts per playing second, with four fast belts and some slack. */
-  maxSortsPerSecond: 8,
+  maxPointsPerSort: 320,
+  /** Bonus for landing a fragile parcel safely. */
+  dodgePoints: 15,
+  /**
+   * Parcels per playing second. A drop takes at least a fifth of a second
+   * (a heavy parcel), so this leaves slack.
+   */
+  maxSortsPerSecond: 6,
   /** A round longer than this is not believed. */
   maxDurationSeconds: 3 * 60 * 60,
   /** Clock difference allowed between phone and server, in seconds. */

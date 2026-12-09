@@ -194,8 +194,8 @@ void main() {
         config.wildMultiplier *
         bestMultiplier *
         config.feverMultiplier;
-    expect(best, lessThanOrEqualTo(240));
-    expect(config.dodgePoints, lessThanOrEqualTo(5));
+    expect(best, lessThanOrEqualTo(320));
+    expect(config.dodgePoints, lessThanOrEqualTo(15));
   });
 
   test('the round report carries what the server checks', () {

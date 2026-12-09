@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:postpop/progression/player_save.dart';
 import 'package:postpop/progression/skill.dart';
 import 'package:postpop/rules/adaptive_pace.dart';
-import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/rules/round.dart';
 import 'package:postpop/rules/round_config.dart';
 import 'package:postpop/rules/round_result.dart';
@@ -65,7 +64,7 @@ double weakPlayer(PaceConfig pace) {
   for (var seed = 1; seed <= 12; seed++) {
     total += simulate(
       pace: pace,
-      spread: 0.16,
+      spread: 0.06,
       lag: 0.03,
       seed: seed,
     ).durationSeconds;
@@ -164,7 +163,7 @@ void main() {
         'weak player: fixed ${fixed.toStringAsFixed(1)} s, '
         'adaptive ${adaptive.toStringAsFixed(1)} s',
       );
-      expect(adaptive, greaterThan(fixed * 1.15));
+      expect(adaptive, greaterThan(fixed * 1.08));
     });
   });
 

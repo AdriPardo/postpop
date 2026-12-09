@@ -68,7 +68,7 @@ describe('scoring', () => {
   });
 
   it('refuses scores no sorting could give', () => {
-    const report = { ...honest, score: 140 * 240 + 3 * 5 + 1 };
+    const report = { ...honest, score: 140 * 320 + 3 * 15 + 1 };
     assert.deepEqual(judgeReport(report, 100), { ok: false, reason: 'score_ceiling' });
   });
 

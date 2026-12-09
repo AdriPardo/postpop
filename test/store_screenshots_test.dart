@@ -12,14 +12,14 @@ import 'package:postpop/progression/cosmetics.dart';
 import 'package:postpop/progression/missions.dart';
 import 'package:postpop/progression/player_progress.dart';
 import 'package:postpop/progression/player_save.dart';
-import 'package:postpop/rules/belt_object.dart';
-import 'package:postpop/rules/object_color.dart';
 import 'package:postpop/services/analytics.dart';
 import 'package:postpop/services/postpop_services.dart';
 import 'package:postpop/shell/strings.dart';
 import 'package:postpop/shell/postpop_app.dart';
 import 'package:postpop/shell/postpop_colors.dart';
 import 'package:postpop/shell/postpop_theme.dart';
+
+import 'support/autodrop.dart';
 
 /// Store frames. Off unless STORE_SCREENSHOTS=1, so `flutter test` stays fast.
 ///
@@ -81,31 +81,25 @@ void main() {
         ),
         _Shot(
           '02_play',
-          s.es ? 'Cuatro cintas' : 'Four belts',
+          s.es ? 'Hasta el cielo' : 'Up to the sky',
           s.es
-              ? 'Clasifica el más cercano al final.'
-              : 'Sort the one closest to the end.',
+              ? 'Suelta el paquete justo en el centro.'
+              : 'Drop each parcel dead center.',
           (WidgetTester tester) async {
             await _openPlay(tester, s);
             final PostPopPlayfield game = _playfield(tester);
-            await _reach(tester, game, 192);
-            game.pauseRound();
+            await _reach(tester, game, 150);
             await tester.pump(const Duration(milliseconds: 2600));
-            game.resumeRound();
-            _fillBelts(game);
-            await tester.pump();
           },
         ),
         _Shot(
           '03_splash',
-          s.es ? 'Nuevo color' : 'A new color',
-          s.es
-              ? 'Y un cubo nuevo a la derecha.'
-              : 'And a new bin on the right.',
+          s.es ? '¡Viento!' : 'Wind!',
+          s.es ? 'Cada rato, algo nuevo.' : 'Something new every little while.',
           (WidgetTester tester) async {
             await _openPlay(tester, s);
             final PostPopPlayfield game = _playfield(tester);
-            await _reach(tester, game, 35.15);
+            await _reach(tester, game, 50.2);
             await tester.pump(const Duration(milliseconds: 200));
           },
         ),
@@ -255,45 +249,11 @@ Future<void> _reach(
   PostPopPlayfield game,
   double clock,
 ) async {
-  var pointer = 1000;
   while (game.round.difficultyClock < clock && !game.round.isGameOver) {
-    for (var step = 0; step < 25; step++) {
-      game.update(0.02);
-      final BeltObject? lead = game.round.lead;
-      if (lead != null &&
-          lead.kind != ObjectKind.fragile &&
-          lead.position > 0.74) {
-        game.pressContainer(pointer, lead.color);
-        game.releasePointer(pointer);
-        pointer += 1;
-      }
-    }
+    autoplay(game, 0.5);
     game.round.lives = 3;
     await tester.pump(const Duration(milliseconds: 1));
   }
-}
-
-/// Places a full set of objects on the four belts.
-void _fillBelts(PostPopPlayfield game) {
-  const List<ObjectColor> colors = <ObjectColor>[
-    ObjectColor.red,
-    ObjectColor.blue,
-    ObjectColor.yellow,
-    ObjectColor.green,
-    ObjectColor.purple,
-    ObjectColor.red,
-    ObjectColor.blue,
-    ObjectColor.yellow,
-  ];
-  for (var i = 0; i < colors.length; i++) {
-    game.round.spawn(
-      color: colors[i],
-      lane: i % 4,
-      position: 0.18 + (i ~/ 4) * 0.38 + (i % 4) * 0.04,
-      kind: i == 3 ? ObjectKind.golden : ObjectKind.normal,
-    );
-  }
-  game.syncHud();
 }
 
 Future<void> _loadRoboto(WidgetTester tester) async {
