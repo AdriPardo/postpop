@@ -6,14 +6,17 @@ import 'package:flutter/foundation.dart';
 /// keep Google's public test units so development never serves real ads.
 ///
 /// App ids in ios/Runner/Info.plist and
-/// android/app/src/main/AndroidManifest.xml are Google's sample ids until
-/// POSTPOP has its own AdMob apps. See docs/admob-setup.md.
+/// android/app/src/main/AndroidManifest.xml are POSTPOP's real AdMob app ids.
+/// See docs/admob-setup.md.
 abstract final class AdConfig {
   // Production ad units. Used only in release builds.
-  static const String _androidInterstitial = '';
-  static const String _androidRewarded = '';
-  static const String _iosInterstitial = '';
-  static const String _iosRewarded = '';
+  static const String _androidInterstitial =
+      'ca-app-pub-1413290666024098/9554843118';
+  static const String _androidRewarded =
+      'ca-app-pub-1413290666024098/5633432489';
+  static const String _iosInterstitial =
+      'ca-app-pub-1413290666024098/7416241265';
+  static const String _iosRewarded = 'ca-app-pub-1413290666024098/5475997301';
 
   // Google's public test units. Safe to load as often as you like.
   static const String testAndroidInterstitial =

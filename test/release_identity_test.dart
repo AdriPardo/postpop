@@ -58,7 +58,7 @@ void main() {
     );
     expect(
       File('docs/app-ads.txt').readAsStringSync(),
-      contains('pub-XXXXXXXXXXXXXXXX'),
+      contains('google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0'),
     );
   });
 

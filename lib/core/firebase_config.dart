@@ -15,18 +15,20 @@ import 'package:firebase_core/firebase_core.dart';
 /// native config files are not needed because the options are passed here.
 abstract final class FirebaseConfig {
   static const FirebaseKeys ios = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyA3NJg6l3dNZDiEgoGm62agz1j-S1Huy1I',
+    appId: '1:654300509500:ios:0a5b88569df991031cda39',
+    messagingSenderId: '654300509500',
+    projectId: 'postpop-game',
+    storageBucket: 'postpop-game.firebasestorage.app',
     iosBundleId: 'com.postpopapp.game',
   );
 
   static const FirebaseKeys android = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyDfb8lOuBBzqwFYzaPaqVItoNQr-hshviw',
+    appId: '1:654300509500:android:e156d937002109b21cda39',
+    messagingSenderId: '654300509500',
+    projectId: 'postpop-game',
+    storageBucket: 'postpop-game.firebasestorage.app',
   );
 
   /// Cloud Functions region. Must match `REGION` in backend/functions.
@@ -58,6 +60,7 @@ class FirebaseKeys {
     required this.appId,
     required this.messagingSenderId,
     required this.projectId,
+    this.storageBucket,
     this.iosBundleId,
   });
 
@@ -65,6 +68,7 @@ class FirebaseKeys {
   final String appId;
   final String messagingSenderId;
   final String projectId;
+  final String? storageBucket;
   final String? iosBundleId;
 
   bool get isComplete =>
@@ -80,6 +84,7 @@ class FirebaseKeys {
           appId: appId,
           messagingSenderId: messagingSenderId,
           projectId: projectId,
+          storageBucket: storageBucket,
           iosBundleId: iosBundleId,
         )
       : null;
