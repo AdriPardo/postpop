@@ -25,7 +25,7 @@ Para cambiar cantidades, bonus o añadir productos, edita `storeCatalog` en `lib
 
 1. **Acuerdos, impuestos y banca**: en App Store Connect → Business, firma el *Paid Apps Agreement* y rellena banco e impuestos. Sin esto, StoreKit no devuelve ningún producto (ni en TestFlight).
 2. **Crear los productos**: Apps → PostPop → Monetización → Compras dentro de la app → "+". Elige *Consumible* o *No consumible* según la tabla, pon el ID de producto, un nombre de referencia, el precio, y al menos una localización (nombre y descripción en español e inglés).
-3. **Captura de revisión**: cada producto necesita una captura para la revisión. Sirve `iap-preview/es_22_store_offers.png` de la carpeta del proyecto.
+3. **Captura de revisión**: cada producto necesita una captura para la revisión. Hazla en TestFlight cuando la tienda muestre los precios; el repositorio no incluye esa captura.
 4. **Enviar con la versión**: la primera vez, los productos se envían junto con una versión de la app. En la página de la versión, sección "Compras dentro de la app", añádelos antes de mandarla a revisión.
 5. **Probar en TestFlight**: las compras en TestFlight son gratis y no se cobran. Basta con que los productos estén en estado "Listo para enviar" y el acuerdo firmado.
 6. **Capacidad**: In-App Purchase viene activada por defecto en el App ID `com.postpopapp.game`; no hace falta regenerar perfiles.

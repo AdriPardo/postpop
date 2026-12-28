@@ -6,8 +6,8 @@ Los IDs reales de AdMob **aún no están puestos**. Mientras
 **debug** y **profile** se usan los IDs de prueba de Google.
 
 Para activarlos: crea en AdMob dos apps (iOS `com.postpopapp.game` y Android
-`com.postpopapp.game`) y en cada una tres bloques (recompensado "vida más",
-recompensado "doblar monedas" e intersticial). Pega los IDs de los bloques en
+`com.postpopapp.game`) y en cada una dos bloques (recompensado e intersticial).
+Pega los IDs de los bloques en
 `lib/core/ad_config.dart` y los IDs de las apps (`ca-app-pub-…~…`) en
 `ios/Runner/Info.plist` (`GADApplicationIdentifier`) y
 `android/app/src/main/AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`).
@@ -45,7 +45,7 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-Usa la misma cuenta de AdMob que Tangle. Crea dos apps nuevas (iOS y Android,
+Usa la cuenta de AdMob del estudio. Crea dos apps nuevas (iOS y Android,
 `com.postpopapp.game`) con un bloque intersticial y uno de recompensa cada una,
 y pega los IDs donde dice el principio de esta guía.
 

@@ -11,7 +11,7 @@ The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest
 | App Store Connect app Apple ID | create the app first, then set it as the `ASC_APP_ID` repo variable |
 | Signing | Manual on CI. One Apple Distribution certificate plus the App Store profile `POSTPOP App Store`. The Xcode project stays Automatic for a local Mac |
 
-The marketing version stays the version in `pubspec.yaml` (`1.0.5`). The build number is the greater of the latest TestFlight build plus one and the GitHub Actions run number, so a re-run cannot reuse a build that is already on TestFlight.
+The marketing version stays the version in `pubspec.yaml` (`1.0.0`). The build number is the greater of the latest TestFlight build plus one and the GitHub Actions run number, so a re-run cannot reuse a build that is already on TestFlight.
 
 ## Secrets
 
@@ -104,10 +104,10 @@ The listing lives in `fastlane/metadata` (Spanish `es-ES` is the copy to treat a
 
 | Item | Value |
 |---|---|
-| Name | POSTPOP: Otra ronda / POSTPOP: One More Round |
-| Subtitle | `Un juego simple. Otra ronda.` / `A simple game. One more round.` |
+| Name | POSTPOP: Torre de paquetes / POSTPOP: Parcel Tower |
+| Subtitle | `Apila el correo. Otra ronda.` / `Stack mail. One more round.` |
 | Category | Games (`GAMES`), subcategories Puzzle (`GAMES_PUZZLE`) and Casual (`GAMES_CASUAL`) |
-| Age rating | `fastlane/metadata/rating.json` answers none to every content question, which is 4+ |
+| Age rating | `fastlane/metadata/rating.json` marks advertising. Content questions are none. Confirm the age rating in App Store Connect after the ads questions |
 | Copyright | 2026 Adrián Pardo Moreno |
 | Price | Free, set by hand in App Store Connect. The lane does not send a price or a country list |
 | Screenshots | `fastlane/screenshots/<locale>/`, 6.9-inch iPhone 1320×2868 (`iphone69_*`) and 13-inch iPad 2064×2752 (`ipad13_*`) |
@@ -128,11 +128,11 @@ The pages in the repo are `docs/privacy/index.html` and `docs/support/index.html
 The metadata lane does not upload review contact or review notes. Apple rejects a review detail that has notes and no `contactFirstName`, and the contact does not belong in the repo. Before you submit, fill the contact and paste these notes in App Store Connect:
 
 ```text
-No demo account is required. POSTPOP is an offline portrait game. There is no login, no ads, and no in-app purchase in this version.
+No demo account is required. POSTPOP can be played offline. Rankings and leagues are optional and ask before creating an anonymous account. Sign in with Google or Apple is optional. Ads (rewarded and interstitial) appear after the consent flow once production AdMob ids are in the build. In-app purchases sell coins, bundles and Remove ads.
 
 How to review: open the app, tap Play, and tap the screen to drop the swinging parcel onto the tower. The part that hangs over the edge falls off. A parcel that misses the tower costs a life. Pause freezes the crane. Coins buy cosmetic looks only; they do not change the rules.
 
-No se necesita una cuenta de demostración. POSTPOP es un juego vertical sin conexión. Esta versión no tiene inicio de sesión, anuncios ni compras dentro de la app.
+No se necesita una cuenta de demostración. POSTPOP se puede jugar sin conexión. Los rankings y las ligas son opcionales y preguntan antes de crear una cuenta anónima. El inicio de sesión con Google o Apple es opcional. Los anuncios (recompensados e intersticiales) salen tras el consentimiento cuando la build tiene los ids de AdMob de producción. Las compras venden monedas, packs y Quitar anuncios.
 
 Para revisar: abre la app, toca Jugar y toca la pantalla para soltar el paquete que cuelga de la grúa sobre la torre. Lo que sobresale se cae. Un paquete que no toca la torre cuesta una vida. Pausa congela la grúa. Las monedas solo compran estilos.
 ```
@@ -162,14 +162,9 @@ In App Store Connect, set the primary language to Spanish (Spain) if it is not a
 
 ## App Privacy questionnaire
 
-`ios/Runner/PrivacyInfo.xcprivacy` matches **Data Not Collected**:
+`ios/Runner/PrivacyInfo.xcprivacy` declares the data the game and its SDKs collect: user id, email and name when the player signs in, gameplay content for rankings, product interaction and device id for optional analytics, and advertising data when ads run. Tracking is declared because AdMob can use the advertising identifier after App Tracking Transparency. The required-reason API is file timestamp (`C617.1`), for the local save file.
 
-- `NSPrivacyTracking` is false
-- `NSPrivacyTrackingDomains` is empty
-- `NSPrivacyCollectedDataTypes` is empty
-- The only required-reason API is file timestamp (`C617.1`), for the local save file. That is not data collection.
-
-In App Store Connect → App Privacy, answer **No** to “Do you or your third-party partners collect data from this app?”. Do not declare tracking, contact info, identifiers, usage data, or diagnostics. The save file never leaves the device.
+In App Store Connect → App Privacy, declare ads, optional analytics, optional account data, purchases and notifications. Do not answer “Data Not Collected”.
 
 ## Production checklist
 
@@ -186,5 +181,5 @@ Still yours:
 1. Run **iOS metadata** with the live privacy and support URLs above. The pages are already hosted.
 2. In App Store Connect, set the price to Free and choose the countries. The metadata lane does not send a price or a territory list. Confirm the Paid Applications agreement is active.
 3. When you are ready to submit for review, check the content-rights box (the icon and the tones in this repo are the ones shipped), enter the review contact, paste the notes above, and submit from App Store Connect. Neither workflow submits for you.
-4. Bump `pubspec.yaml` when the version customers see should change (`1.0.5+1` → `1.1.0+1`). The `+` number is not the TestFlight build number; CI replaces the build number. Also set `MARKETING_VERSION` in `ios/fastlane/Fastfile` to the same marketing version.
+4. Bump `pubspec.yaml` when the version customers see should change (`1.0.0+1` → `1.1.0+1`). The `+` number is not the TestFlight build number; CI replaces the build number. Also set `MARKETING_VERSION` in `ios/fastlane/Fastfile` to the same marketing version.
 5. Google Play stays manual.

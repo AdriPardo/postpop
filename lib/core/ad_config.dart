@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart';
 /// keep Google's public test units so development never serves real ads.
 ///
 /// App ids in ios/Runner/Info.plist and
-/// android/app/src/main/AndroidManifest.xml are the real ones. See
-/// docs/admob-setup.md.
+/// android/app/src/main/AndroidManifest.xml are Google's sample ids until
+/// POSTPOP has its own AdMob apps. See docs/admob-setup.md.
 abstract final class AdConfig {
   // Production ad units. Used only in release builds.
   static const String _androidInterstitial = '';

@@ -2,7 +2,7 @@
 
 **Pitch:** a crane swings a parcel over your tower. Tap to drop it. Whatever hangs over the edge falls off, so every drop shapes the next one. Stack the mail as high as you can. One more round.
 
-POSTPOP is a sibling of Tangle. It keeps Tangle's decisions (short portrait rounds, difficulty that arrives one novelty at a time, speed with no ceiling, adaptive difficulty, missions, streaks, leagues, a coin shop with high prices and lots of variety, rewarded ads, IAP, permissions at the splash) with a different mechanic.
+POSTPOP keeps short portrait rounds, difficulty that arrives one novelty at a time, speed with no ceiling, adaptive difficulty, missions, streaks, leagues, a coin shop with high prices and lots of variety, rewarded ads, IAP, and permissions at the splash.
 
 ## 1. Core loop
 
@@ -46,7 +46,7 @@ Novelties arrive one at a time on the difficulty clock, at least `noveltyGap` (8
 
 The first time a player ever meets a novelty, the crane freezes for `unlockFreezeSeconds` and a banner explains it in one line. Later meetings are silent.
 
-Adaptive difficulty (`lib/rules/adaptive_pace.dart`, `lib/progression/skill.dart`) is the same as Tangle: the difficulty clock runs faster for players on form and slower after mistakes; strong players start at a higher comfort speed. Every placement feeds it (`notePlacement`, by how much of the parcel stayed). The daily run uses the fixed schedule.
+Adaptive difficulty (`lib/rules/adaptive_pace.dart`, `lib/progression/skill.dart`): the difficulty clock runs faster for players on form and slower after mistakes; strong players start at a higher comfort speed. Every placement feeds it (`notePlacement`, by how much of the parcel stayed). The daily run uses the fixed schedule.
 
 The first round ever is a tutorial: slower swing, wider perfect window, and the schedule pushed back 20 seconds.
 
@@ -57,7 +57,7 @@ The first round ever is a tutorial: slower swing, wider perfect window, and the 
 
 ## 6. Meta and economy
 
-Kept from Tangle and re-themed: levels and titles (Intern → Tower legend), about 60 achievements and challenges, 3 daily and 3 weekly missions, 7-day streak with daily rewards, weekly leagues with divisions, global boards, coin boosters (extra life, slow crane), and a shop with skins for parcels (envelopes, boxes, postcards, stamps, gifts), cranes and skies, plus a daily deal. Prices are high on purpose.
+Meta systems: levels and titles (Intern → Tower legend), about 60 achievements and challenges, 3 daily and 3 weekly missions, 7-day streak with daily rewards, weekly leagues with divisions, global boards, coin boosters (extra life, slow crane), and a shop with skins for parcels (envelopes, boxes, postcards, stamps, gifts), cranes and skies, plus a daily deal. Prices are high on purpose.
 
 ## 7. Business model
 
