@@ -1,8 +1,6 @@
 # POSTPOP — Architecture
 
-The playable round, the local save, and the meta screens live in this tree. Domain rules stay in pure Dart. Flame draws the crane and the tower and turns a tap into a drop. The shell shows the HUD, pause, results, and the menu screens. Analytics, ads, and the store are interfaces. The only vendor SDK is Firebase Analytics, which sends nothing until the player says yes (see `docs/firebase-setup.md`).
-
-The Unity 6.3 project that landed on `master` in pull request 1 has been replaced. The current engine is Flutter for the app shell and Flame for the playfield. There is no second engine tree in this repository.
+The playable round, the local save, and the meta screens live in this tree. Domain rules stay in pure Dart. Flame draws the crane and the tower and turns a tap into a drop. The shell shows the HUD, pause, results, and the menu screens. Analytics, ads, purchases, rankings and push sit behind interfaces. Firebase starts only when `lib/core/firebase_config.dart` has keys. Ads start only after UMP, and ATT on iOS. The default branch is `main`.
 
 ## Principles
 
@@ -12,7 +10,7 @@ The Unity 6.3 project that landed on `master` in pull request 1 has been replace
 - No circular imports between layers.
 - Singletons are not the default access pattern.
 - Interfaces only where a seam is real (analytics, ads, purchases, boosters).
-- No backend, accounts, or live services are required to play.
+- Play does not require an account. Rankings, leagues and cloud save start only after the player opts in.
 - Names in code are English. Comments in code are English.
 
 ## Runtime shape
@@ -134,7 +132,7 @@ PlayerSave
   slowMotionCharges
 ```
 
-`ProductInfo.saveVersion` is `2`. A version 1 file migrates and keeps the fields it had. Missing keys use defaults. A selected id the player does not own falls back to the classic item. `adsRemoved` is a local presentation flag. `restoreAdsRemoved` is the function a later store restore should call. It is not wired to a store.
+`ProductInfo.saveVersion` is `4`. Older files migrate and keep the fields they had. Missing keys use defaults. A selected id the player does not own falls back to the classic item. `adsRemoved` is stored after a confirmed Remove ads purchase. Restore purchases is wired to the store.
 
 ## Platform
 
@@ -142,7 +140,7 @@ PlayerSave
 - Company name `PostPop`, product name `POSTPOP`, version `1.0.0`.
 - Android `applicationId` and iOS bundle id are `com.postpopapp.game`. The Android namespace matches the same id. The Kotlin package is `com.postpopapp.game`.
 - The release manifest does not declare `INTERNET` itself. The Firebase plugins merge that permission into the release app, so rankings can connect after the player opts in. The debug and profile manifests still allow the Flutter tool's observatory.
-- No ads or IAP SDK. Firebase Analytics is linked behind `ConsentedAnalytics`: it starts only when `FirebaseConfig` has keys for the platform and the player answered yes, and it never reads the advertising identifier. `ReleaseFlags.ads` and `ReleaseFlags.realMoney` are true. The shell shows the euro catalog when the store returns prices, plus interstitials and rewarded-ad buttons. Coin cosmetics stay.
+- Ads use `google_mobile_ads`. Purchases use `in_app_purchase`. Firebase Analytics starts only when `FirebaseConfig` has keys for the platform and the player answered yes, and it never reads the advertising identifier. `ReleaseFlags.ads` and `ReleaseFlags.realMoney` are true. Release ads stay off until production AdMob units are filled in. The shell shows the euro catalog when the store returns prices, plus interstitials and rewarded-ad buttons. Coin cosmetics stay.
 
 ## Dependencies
 
@@ -153,10 +151,15 @@ Direct:
 - `flame` — `GameWidget` hosts `PostPopPlayfield`
 - `path_provider` — documents directory for the save file
 - `audioplayers` — playback of `assets/audio`. Tests substitute a silent output
+- Firebase (`firebase_core`, analytics, auth, firestore, functions, app check, messaging)
+- `google_sign_in`, `sign_in_with_apple`
+- `in_app_purchase`
+- `google_mobile_ads`, `app_tracking_transparency`
+- `flutter_local_notifications`, `timezone`
 - `flutter_test` (SDK) — unit and widget tests
 - `flutter_lints` (dev) — the rule set `flutter analyze` includes
 
-Not added: `google_mobile_ads`, `in_app_purchase`, Firebase, Hive, sqflite, shared preferences, wakelock, google fonts.
+Not added: Hive, sqflite, shared preferences, wakelock, google fonts.
 
 ## Tests
 
@@ -181,9 +184,6 @@ Not added: `google_mobile_ads`, `in_app_purchase`, Firebase, Hive, sqflite, shar
 
 ## What this build still refuses
 
-- `google_mobile_ads`, `in_app_purchase`, and Firebase
-- A rewarded completion during normal play, and a fake ad overlay
 - Subscriptions
-- Special shapes, color-changing objects, and two-condition objects, beyond the unused hook names
 - A `GameManager`
-- Google Play upload. iOS TestFlight is `docs/ios-release.md`
+- Production store upload without the account secrets listed in `docs/LANZAMIENTO.md`

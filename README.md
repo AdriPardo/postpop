@@ -2,7 +2,7 @@
 
 Stack the mail. One more round.
 
-POSTPOP is a portrait casual game for iOS and Android, built with Flutter and Flame. A crane swings a parcel over your tower. Tap to drop it. Whatever hangs over the edge falls off and the next parcel is narrower. Land it dead center for a perfect. It is a sibling of Tangle: same style and product decisions, different mechanic.
+POSTPOP is a portrait casual game for iOS and Android, built with Flutter and Flame. A crane swings a parcel over your tower. Tap to drop it. Whatever hangs over the edge falls off and the next parcel is narrower. Land it dead center for a perfect.
 
 ## Status
 
@@ -34,7 +34,7 @@ flutter doctor
 flutter pub get
 ```
 
-Flame resolves from pub. The lockfile pins Flame **1.38.2**. `material_ui` is the Material library the Flutter 3.50 template uses. `package:flutter/material.dart` is deprecated in that SDK. `flutter_lints` is a dev dependency so `flutter analyze` has a rule set. `path_provider` locates the save file. `audioplayers` plays the original tones in `assets/audio`. `flutter_launcher_icons` is a dev dependency that writes the iOS and Android icons from `assets/branding/app_icon.png`. There is no ads, IAP, or Firebase package.
+Flame resolves from pub. The lockfile pins Flame **1.38.2**. `material_ui` is the Material library the Flutter 3.50 template uses. `package:flutter/material.dart` is deprecated in that SDK. `flutter_lints` is a dev dependency so `flutter analyze` has a rule set. `path_provider` locates the save file. `audioplayers` plays the original tones in `assets/audio`. `flutter_launcher_icons` is a dev dependency that writes the iOS and Android icons from `assets/branding/app_icon.png`. Ads use `google_mobile_ads` and App Tracking Transparency. Purchases use `in_app_purchase`. Rankings, analytics and push use Firebase, and stay off until `lib/core/firebase_config.dart` has keys.
 
 ## Run
 

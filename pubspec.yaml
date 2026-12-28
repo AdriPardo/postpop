@@ -13,7 +13,7 @@ dependencies:
   material_ui: ^1.1.0
   # Cupertino localizations fallback so a Spanish device does not warn.
   cupertino_ui: ^1.1.7
-  # Playfield. Draws the belt, objects, and containers.
+  # Playfield. Draws the crane, the tower, and the parcels.
   flame: ^1.38.2
   # Local save directory. The save format itself is plain JSON in lib/progression.
   path_provider: ^2.1.5
