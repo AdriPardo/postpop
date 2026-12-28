@@ -90,10 +90,14 @@ Paste the privacy policy URL. Supply does not send it:
 
 ## Listing text
 
-Spanish and English titles, short descriptions, and full descriptions live in `android/fastlane/metadata/android/`. The iOS screenshots are 1320×2868, which is about 2.17:1. Play phone screenshots must be at most 2:1, so they are not reused.
+Spanish and English titles, short descriptions, and full descriptions live in `android/fastlane/metadata/android/`. The iOS screenshots are 1320×2868, which is about 2.17:1. Play phone screenshots must be at most 2:1, so they are not reused: the Play phone set is 1080×1920 in `images/phoneScreenshots/`. The feature graphic (1024×500) and the 512×512 icon are `images/featureGraphic.png` and `images/icon.png`.
 
-Play tablet screenshots (7-inch 1200×1920 and 10-inch 1600×2560, portrait, six per locale) live in `android/fastlane/metadata/android/<locale>/images/{sevenInchScreenshots,tenInchScreenshots}/`. Regenerate them with `STORE_SCREENSHOTS=1 STORE_SCREENSHOTS_SET=play flutter test test/store_screenshots_test.dart`. The `internal` lane does not upload images (`skip_upload_images: true`); add them by hand in Play Console.
+Play phone and tablet screenshots (phone 1080×1920, 7-inch 1200×1920 and 10-inch 1600×2560, portrait, six per locale) live in `android/fastlane/metadata/android/<locale>/images/{sevenInchScreenshots,tenInchScreenshots}/`. Regenerate them with `STORE_SCREENSHOTS=1 STORE_SCREENSHOTS_SET=play flutter test test/store_screenshots_test.dart`. The `internal` lane does not upload images (`skip_upload_images: true`); add them by hand in Play Console.
 
 ## Version code
 
 `flutter build appbundle --build-number` sets the version code. `ANDROID_BUILD_NUMBER` overrides it. The Play workflow sets that variable in the shell to `GITHUB_RUN_NUMBER + 1000`. GitHub expressions cannot do the addition.
+
+## Account deletion
+
+Play asks for a web page where players can request deletion of their account and data. It is `docs/delete-account/index.html`, served at `https://postpop-game.pages.dev/delete-account/`. Paste that URL in Play Console → App content → Data safety → Data deletion.

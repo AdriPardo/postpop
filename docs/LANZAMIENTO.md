@@ -40,7 +40,9 @@ POSTPOP.
    **Android keystore bootstrap** una vez (crea la clave de firma y la guarda
    como secreto). Añade `PLAY_SERVICE_ACCOUNT_JSON` igual
    que en Tangle (ver `docs/play-release.md`).
-3. Sube la primera build a prueba interna con el workflow **Android Play**,
+3. En Contenido de la app → Seguridad de los datos, pon como página de
+   borrado `https://postpop-game.pages.dev/delete-account/`.
+4. Sube la primera build a prueba interna con el workflow **Android Play**,
    y después crea los productos de compra con los mismos ids.
 
 ## 3. AdMob
@@ -59,7 +61,7 @@ despliega desde `backend/` igual que Tangle.
 ## 5. Web de privacidad y soporte
 
 Cloudflare Pages → nuevo proyecto `postpop-game` subiendo la carpeta `docs/`
-(contiene `privacy/`, `support/` y `app-ads.txt`). Si Cloudflare da otra
+(contiene `privacy/`, `support/`, `delete-account/` y `app-ads.txt`). Si Cloudflare da otra
 dirección, cámbiala en `fastlane/metadata/*/privacy_url.txt`,
 `support_url.txt` y `.github/workflows/ios-metadata.yml`.
 
